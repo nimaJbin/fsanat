@@ -8,25 +8,8 @@ services:
     volumes:
       - ./:/var/www/html
     depends_on:
-      frontend-build:
-        condition: service_completed_successfully
       mysql:
         condition: service_healthy
-      redis:
-        condition: service_started
-    networks:
-      - fsanat
-
-  frontend-build:
-    image: node:22-alpine
-    working_dir: /var/www/html
-    volumes:
-      - ./:/var/www/html
-      - node_modules:/var/www/html/node_modules
-    command: >-
-      sh -c 'if [ ! -x node_modules/.bin/vite ]; then npm install; fi
-      && if [ ! -f public/build/manifest.json ]; then npm run build; fi'
-    restart: "no"
     networks:
       - fsanat
 
@@ -63,33 +46,8 @@ services:
     networks:
       - fsanat
 
-  redis:
-    image: redis:7-alpine
-    container_name: fsanat_redis
-    volumes:
-      - redis_data:/data
-    networks:
-      - fsanat
-
-  node:
-    image: node:22-alpine
-    container_name: fsanat_node
-    working_dir: /var/www/html
-    profiles:
-      - frontend
-    volumes:
-      - ./:/var/www/html
-      - node_modules:/var/www/html/node_modules
-    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
-    ports:
-      - "5173:5173"
-    networks:
-      - fsanat
-
 volumes:
   mysql_data:
-  redis_data:
-  node_modules:
 
 networks:
   fsanat:
