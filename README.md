@@ -5,6 +5,11 @@ docker compose up -d --build
 docker compose down -v
 
 docker compose logs -f app
+docker compose logs -f mysql
+
+لاگ دیتابیس
+docker logs fsanat_mysql -f
+
 docker compose exec app php artisan migrate
 docker compose exec app php artisan migrate:status
 

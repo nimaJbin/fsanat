@@ -26,6 +26,22 @@ services:
     networks:
       - fsanat
 
+  phpmyadmin:
+    image: phpmyadmin:5-apache
+    container_name: fsanat_phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      PMA_USER: fsanat
+      PMA_PASSWORD: fsanat_password
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - fsanat
+
   mysql:
     image: mysql:8.0
     container_name: fsanat_mysql
