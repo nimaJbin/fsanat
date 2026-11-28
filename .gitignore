@@ -6,6 +6,11 @@
 /storage/*.key
 /storage/pail
 /vendor
+
+/myData
+
+
+
 .env
 .env.backup
 .env.production
