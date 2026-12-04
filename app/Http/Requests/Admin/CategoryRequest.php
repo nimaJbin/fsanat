@@ -29,7 +29,7 @@ class CategoryRequest extends FormRequest
                 Rule::notIn(array_filter([$category?->id])),
             ],
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'alpha_dash:ascii', 'max:255', Rule::unique('categories')->ignore($category)],
+            'slug' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\p{N}_،-]+$/u', Rule::unique('categories')->ignore($category)],
             'sort_order' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'is_active' => ['nullable', 'boolean'],
         ];
@@ -65,7 +65,7 @@ class CategoryRequest extends FormRequest
             'parent_id.not_in' => 'یک دسته نمی‌تواند والد خودش باشد.',
             'name.required' => 'نام دسته‌بندی الزامی است.',
             'slug.required' => 'شناسه URL الزامی است.',
-            'slug.alpha_dash' => 'شناسه URL فقط می‌تواند شامل حروف انگلیسی، عدد، خط تیره و زیرخط باشد.',
+            'slug.regex' => 'شناسه URL فقط می‌تواند شامل حروف فارسی یا انگلیسی، عدد، خط تیره و زیرخط باشد.',
             'slug.unique' => 'این شناسه URL قبلاً استفاده شده است.',
             'sort_order.required' => 'ترتیب نمایش الزامی است.',
             'sort_order.integer' => 'ترتیب نمایش باید عدد صحیح باشد.',

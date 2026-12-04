@@ -73,7 +73,9 @@ class GetHomePageCatalog
                 return [
                     'name' => $product->name,
                     'eyebrow' => $product->brand?->name ?? 'محصول صنعتی',
-                    'price' => number_format($product->price_rial).' ریال',
+                    'price' => $product->price_rial !== null
+                        ? number_format($product->price_rial).' ریال'
+                        : 'استعلام قیمت',
                     'stock' => $available > 0 ? 'موجود در انبار' : 'ناموجود',
                     'stock_variant' => $stockVariant,
                     'available' => $available > 0,

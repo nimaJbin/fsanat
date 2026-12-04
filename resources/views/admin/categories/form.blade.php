@@ -8,7 +8,7 @@
 @section('content')
     <div class="row"><div class="col-12 col-xl-8"><x-ui.card title="اطلاعات دسته‌بندی"><form method="POST" action="{{ $editing ? route('admin.categories.update', $category) : route('admin.categories.store') }}">@csrf @if($editing) @method('PUT') @endif
         <x-ui.input name="name" label="نام دسته‌بندی" :value="$category->name" required maxlength="255" />
-        <x-ui.input name="slug" label="شناسه URL" :value="$category->slug" required maxlength="255" dir="ltr" help="فقط حروف انگلیسی، عدد، خط تیره و زیرخط." />
+        <x-ui.input name="slug" label="شناسه URL" :value="$category->slug" required maxlength="255" help="فقط حروف فارسی یا انگلیسی، عدد، خط تیره و زیرخط." />
         <x-ui.select name="parent_id" label="دسته والد" :selected="$category->parent_id" :options="$parents"><option value="">بدون والد</option></x-ui.select>
         <x-ui.input name="sort_order" label="ترتیب نمایش" type="number" :value="$category->sort_order ?? 0" required min="0" />
         <x-ui.checkbox name="is_active" label="دسته‌بندی فعال باشد" :checked="$category->exists ? $category->is_active : true" />
