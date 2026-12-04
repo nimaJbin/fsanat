@@ -15,14 +15,13 @@ class Product extends Model
     use SoftDeletes;
 
     protected $fillable = [
-        'source_row', 'brand_id', 'sku', 'name', 'slug', 'description', 'price_rial',
+        'brand_id', 'sku', 'name', 'slug', 'description', 'price_rial',
         'status', 'requires_approval', 'published_at',
     ];
 
     protected function casts(): array
     {
         return [
-            'source_row' => 'integer',
             'price_rial' => 'integer',
             'status' => ProductStatus::class,
             'requires_approval' => 'boolean',

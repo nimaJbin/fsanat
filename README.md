@@ -26,5 +26,5 @@ npm run build
 Optional Vite dev service, only if needed later:
 docker compose --profile frontend up -d node
 -----------------------------------------------
-پاک کردن کل دیتابیس و سید کردن از 0
+پاک کردن کل دیتابیس و سید کردن از فایل های جیسون
 docker exec -it fsanat_app php artisan migrate:fresh --seed

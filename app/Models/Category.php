@@ -12,12 +12,11 @@ class Category extends Model
 {
     use SoftDeletes;
 
-    protected $fillable = ['source_id', 'parent_id', 'name', 'slug', 'sort_order', 'is_active'];
+    protected $fillable = ['parent_id', 'name', 'slug', 'sort_order', 'is_active'];
 
     protected function casts(): array
     {
         return [
-            'source_id' => 'integer',
             'is_active' => 'boolean',
             'sort_order' => 'integer',
         ];

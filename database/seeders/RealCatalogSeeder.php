@@ -39,39 +39,35 @@ class RealCatalogSeeder extends Seeder
     private function seedCategories(array $categoriesData): array
     {
         $categoryMap = [];
-        $categoriesBySourceId = [];
+        $categoriesByJsonId = [];
 
         foreach ($categoriesData as $index => $item) {
-            $sourceId = (int) $item['id'];
+            $jsonId = (int) $item['id'];
             $slug = trim((string) $item['slug']);
 
-            $category = Category::withTrashed()
-                ->where('source_id', $sourceId)
-                ->orWhere('slug', $slug)
-                ->first() ?? new Category;
+            $category = Category::withTrashed()->where('slug', $slug)->first() ?? new Category;
 
             if ($category->trashed()) {
                 $category->restore();
             }
 
             $category->fill([
-                'source_id' => $sourceId,
                 'name' => trim((string) $item['title']),
                 'slug' => $slug,
                 'sort_order' => $index + 1,
                 'is_active' => true,
             ])->save();
 
-            $categoryMap[$sourceId] = $category->id;
-            $categoriesBySourceId[$sourceId] = $category;
+            $categoryMap[$jsonId] = $category->id;
+            $categoriesByJsonId[$jsonId] = $category;
         }
 
         foreach ($categoriesData as $item) {
-            $sourceId = (int) $item['id'];
-            $parentSourceId = $item['parent_id'] !== null ? (int) $item['parent_id'] : null;
-            $parentDbId = $parentSourceId !== null ? ($categoryMap[$parentSourceId] ?? null) : null;
+            $jsonId = (int) $item['id'];
+            $parentJsonId = $item['parent_id'] !== null ? (int) $item['parent_id'] : null;
+            $parentDbId = $parentJsonId !== null ? ($categoryMap[$parentJsonId] ?? null) : null;
 
-            $category = $categoriesBySourceId[$sourceId];
+            $category = $categoriesByJsonId[$jsonId];
             if ($category->parent_id !== $parentDbId) {
                 $category->update(['parent_id' => $parentDbId]);
             }
@@ -86,31 +82,32 @@ class RealCatalogSeeder extends Seeder
      */
     private function seedProducts(array $inventoryData, array $categoryMap): void
     {
-        /** @var array<string, int> $usedSlugs */
-        $usedSlugs = Product::withTrashed()
-            ->whereNotNull('slug')
-            ->pluck('id', 'slug')
-            ->all();
+        /** @var array<string, int> $seenBaseCounts */
+        $seenBaseCounts = [];
 
         foreach ($inventoryData as $item) {
             $row = (int) $item['row'];
             $name = trim((string) $item['name']);
 
-            $product = Product::withTrashed()
-                ->where('source_row', $row)
-                ->first() ?? new Product;
+            $rawSlug = isset($item['slug']) && trim((string) $item['slug']) !== ''
+                ? (string) $item['slug']
+                : $name;
+            $baseSlug = $this->persianSlug($rawSlug);
+            if ($baseSlug === '') {
+                $baseSlug = 'product-'.$row;
+            }
+
+            $occurrence = ($seenBaseCounts[$baseSlug] ?? 0) + 1;
+            $seenBaseCounts[$baseSlug] = $occurrence;
+            $slug = $occurrence === 1 ? $baseSlug : $baseSlug.'-'.$occurrence;
+
+            $product = Product::withTrashed()->where('slug', $slug)->first() ?? new Product;
 
             if ($product->trashed()) {
                 $product->restore();
             }
 
-            $rawSlug = isset($item['slug']) && trim((string) $item['slug']) !== ''
-                ? (string) $item['slug']
-                : $name;
-            $slug = $this->uniquePersianSlug($rawSlug, $row, $product->exists ? $product->id : null, $usedSlugs);
-
             $product->fill([
-                'source_row' => $row,
                 'sku' => isset($item['sku']) && trim((string) $item['sku']) !== ''
                     ? trim((string) $item['sku'])
                     : $product->sku,
@@ -121,8 +118,6 @@ class RealCatalogSeeder extends Seeder
                 'status' => $product->exists ? $product->status : ProductStatus::Active,
                 'published_at' => $product->published_at ?? now(),
             ])->save();
-
-            $usedSlugs[$slug] = $product->id;
 
             $categoryId = isset($item['category_id'])
                 ? ($categoryMap[(int) $item['category_id']] ?? null)
@@ -142,27 +137,6 @@ class RealCatalogSeeder extends Seeder
                 ]
             );
         }
-    }
-
-    /**
-     * @param  array<string, int>  $usedSlugs
-     */
-    private function uniquePersianSlug(string $value, int $row, ?int $ignoreProductId, array $usedSlugs): string
-    {
-        $baseSlug = $this->persianSlug($value);
-        if ($baseSlug === '') {
-            $baseSlug = 'product-'.$row;
-        }
-
-        $candidate = $baseSlug;
-        $suffix = 2;
-
-        while (isset($usedSlugs[$candidate]) && $usedSlugs[$candidate] !== $ignoreProductId) {
-            $candidate = $baseSlug.'-'.$suffix;
-            $suffix++;
-        }
-
-        return $candidate;
     }
 
     private function persianSlug(string $value): string

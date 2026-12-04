@@ -38,19 +38,18 @@ class RealCatalogSeederTest extends TestCase
         $this->assertSame(53, Category::count());
         $this->assertSame(692, Product::count());
 
-        $childCategory = Category::where('source_id', 34)->firstOrFail();
-        $parentCategory = Category::where('source_id', 31)->firstOrFail();
+        $childCategory = Category::where('slug', 'دستگیره-و-زبانه-درب-خودرو')->firstOrFail();
+        $parentCategory = Category::where('slug', 'قفل-و-شیشه-بالابر-خودرو')->firstOrFail();
         $this->assertSame($parentCategory->id, $childCategory->parent_id);
 
-        $firstImported = Product::where('source_row', 1)->firstOrFail();
+        $firstImported = Product::where('slug', 'دستگیره-141')->firstOrFail();
         $this->assertNull($firstImported->sku);
         $this->assertNull($firstImported->price_rial);
-        $this->assertSame('دستگیره-141', $firstImported->slug);
         $this->assertSame(16, $firstImported->inventory->quantity_on_hand);
         $this->assertSame($childCategory->id, $firstImported->categories()->firstOrFail()->id);
 
         // Duplicate names receive deterministic unique Persian slugs
-        $samandSlugs = Product::where('name', 'روکش داشبورد سمند')->orderBy('source_row')->pluck('slug')->all();
+        $samandSlugs = Product::where('name', 'روکش داشبورد سمند')->orderBy('id')->pluck('slug')->all();
         $this->assertSame([
             'روکش-داشبورد-سمند',
             'روکش-داشبورد-سمند-2',
