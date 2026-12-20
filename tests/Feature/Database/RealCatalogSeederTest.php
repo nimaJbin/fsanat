@@ -15,6 +15,10 @@ class RealCatalogSeederTest extends TestCase
 
     public function test_real_catalog_seeder_preserves_existing_records_and_imports_real_data_idempotently(): void
     {
+        if (! is_file(base_path('myData/products/categories.json')) || ! is_file(base_path('myData/products/inventory.json'))) {
+            $this->markTestSkipped('Local real catalog data files are not available.');
+        }
+
         $existingCategory = Category::create([
             'name' => 'دسته قبلی',
             'slug' => 'existing-category',
