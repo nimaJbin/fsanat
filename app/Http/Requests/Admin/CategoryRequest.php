@@ -29,7 +29,7 @@ class CategoryRequest extends FormRequest
                 Rule::notIn(array_filter([$category?->id])),
             ],
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\p{N}_،-]+$/u', Rule::unique('categories')->ignore($category)],
+            'slug' => ['required', 'string', 'max:255', 'regex:/^[\p{L}\p{N}_-]+$/u', Rule::unique('categories')->ignore($category)],
             'sort_order' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'is_active' => ['nullable', 'boolean'],
         ];

@@ -1,25 +1,27 @@
 @props(['product'])
 <article {{ $attributes->class(['storefront-product-card']) }}>
     <div class="storefront-product-card__media">
-        <div class="storefront-product-card__badges">
-            <span class="storefront-product-card__demo">دمو</span>
-            @if(!empty($product['discount_percent']))
+        @if(! empty($product['discount_percent']))
+            <div class="storefront-product-card__badges">
                 <span class="storefront-product-card__discount">{{ $product['discount_percent'] }}٪ تخفیف</span>
-            @endif
-        </div>
-        <button class="storefront-product-card__fav" type="button" aria-label="افزودن {{ $product['name'] }} به علاقه‌مندی‌ها">
-            <i class="ti ti-heart" aria-hidden="true"></i>
-        </button>
+            </div>
+        @endif
         <img
-            src="{{ asset('images/samples/images.png') }}"
-            alt="{{ $product['name'] }}"
+            src="{{ $product['image_url'] ?? asset('images/samples/images.png') }}"
+            alt="{{ $product['image_alt'] ?? $product['name'] }}"
             class="storefront-product-card__img"
             loading="lazy"
         >
     </div>
     <div class="storefront-product-card__body">
-        <span class="storefront-product-card__eyebrow">{{ $product['eyebrow'] }}</span>
-        <h3>{{ $product['name'] }}</h3>
+        <span class="storefront-product-card__eyebrow">{{ $product['eyebrow'] ?? 'محصول صنعتی' }}</span>
+        <h3>
+            @if(! empty($product['url']))
+                <a href="{{ $product['url'] }}">{{ $product['name'] }}</a>
+            @else
+                {{ $product['name'] }}
+            @endif
+        </h3>
         <div class="storefront-product-card__specs">
             @foreach(($product['specs'] ?? []) as $spec)
                 <span>{{ $spec }}</span>
@@ -29,20 +31,21 @@
             {{ $product['stock'] }}
         </span>
         <div class="storefront-product-card__pricing">
-            @if(!empty($product['old_price']))
+            @if(! empty($product['old_price']))
                 <del>{{ $product['old_price'] }}</del>
             @endif
             <strong>{{ $product['price'] }}</strong>
         </div>
-        <a
-            href="#support"
-            class="storefront-product-card__cta {{ $product['available'] ? '' : 'storefront-product-card__cta--disabled' }}"
-        >
-            @if($product['available'])
+        @if($product['available'] && ! empty($product['url']))
+            <a href="{{ $product['url'] }}" class="storefront-product-card__cta">
                 مشاهده محصول<i class="ti ti-arrow-left" aria-hidden="true"></i>
-            @else
-                ناموجود
-            @endif
-        </a>
+            </a>
+        @elseif($product['available'])
+            <a href="{{ route('products.index') }}" class="storefront-product-card__cta">
+                مشاهده محصول<i class="ti ti-arrow-left" aria-hidden="true"></i>
+            </a>
+        @else
+            <span class="storefront-product-card__cta storefront-product-card__cta--disabled">ناموجود</span>
+        @endif
     </div>
 </article>

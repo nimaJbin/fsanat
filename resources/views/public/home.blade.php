@@ -54,14 +54,15 @@
                 subtitle="مسیر کوتاه‌تر برای رسیدن به کالای مورد نیاز"
                 title="دسته‌بندی‌های اصلی"
                 id="categories-title"
-                link="همهٔ دسته‌بندی‌ها"
+                link="مشاهده همه محصولات"
+                :href="route('products.index')"
             />
             @if($home['categories'] === [])
                 <x-ui.state type="empty" title="هنوز دسته‌بندی فعالی ثبت نشده است" message="کاتالوگ فروشگاه به‌زودی تکمیل می‌شود." />
             @else
                 <div class="storefront-category-grid">
                     @foreach($home['categories'] as $category)
-                        <x-storefront.category-card :name="$category['name']" :description="$category['description']" :icon="$category['icon']" />
+                        <x-storefront.category-card :name="$category['name']" :description="$category['description']" :icon="$category['icon']" :url="$category['url']" />
                     @endforeach
                 </div>
             @endif
@@ -70,12 +71,7 @@
 
     <section class="storefront-section storefront-section--surface" id="offers" aria-labelledby="offers-title">
         <div class="container-xl">
-            <x-storefront.section-heading title="پیشنهادهای ویژه" id="offers-title" link="مشاهده همه">
-                <x-slot:meta>
-                    <span class="storefront-timer"><i class="ti ti-clock" aria-hidden="true"></i><b>۰۵:۴۲:۰۰</b></span>
-                    <span class="storefront-demo-pill">دادهٔ دمو</span>
-                </x-slot:meta>
-            </x-storefront.section-heading>
+            <x-storefront.section-heading title="پیشنهادهای ویژه" id="offers-title" link="مشاهده همه" :href="route('products.index')" />
             <x-storefront.product-grid :products="$home['offers']" empty="هنوز پیشنهاد ویژه‌ای ثبت نشده است" />
         </div>
     </section>
@@ -88,7 +84,7 @@
     ] as [$sectionId, $titleId, $title, $key, $empty, $isSurface])
         <section class="storefront-section {{ $isSurface ? 'storefront-section--surface' : '' }}" id="{{ $sectionId }}" aria-labelledby="{{ $titleId }}">
             <div class="container-xl">
-                <x-storefront.section-heading :title="$title" :id="$titleId" link="مشاهده همه" />
+                <x-storefront.section-heading :title="$title" :id="$titleId" link="مشاهده همه" :href="route('products.index')" />
                 <x-storefront.product-grid :products="$home[$key]" :empty="$empty" />
             </div>
         </section>
@@ -111,9 +107,10 @@
         <div class="container-xl">
             <x-storefront.section-heading
                 title="برندهای کاتالوگ"
-                subtitle="نام‌های نمایش‌داده‌شده نمونهٔ دمو هستند"
+                subtitle="برندهای محصولات فعال کاتالوگ"
                 id="brands-title"
-                link="مشاهده همه برندها"
+                link="مشاهده همه محصولات"
+                :href="route('products.index')"
             />
             @if($home['brands'] === [])
                 <x-ui.state type="empty" title="هنوز برند فعالی ثبت نشده است" />
@@ -148,7 +145,7 @@
 
     <section class="storefront-section" id="articles" aria-labelledby="articles-title">
         <div class="container-xl">
-            <x-storefront.section-heading title="راهنمای خرید و مطالب تخصصی" id="articles-title" link="همهٔ مطالب" />
+            <x-storefront.section-heading title="راهنمای خرید و مطالب تخصصی" id="articles-title" link="مشاهده همه محصولات" :href="route('products.index')" />
             <div class="storefront-articles">
                 @foreach([
                     ['راهنمای خرید', 'چگونه ابزار صنعتی متناسب با خط تولید انتخاب کنیم؟', 'معیارهای توان، دورکاری و چرخهٔ کار را پیش از خرید بررسی کنید.', '۶ دقیقه'],

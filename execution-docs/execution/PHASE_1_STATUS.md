@@ -17,7 +17,7 @@ Length Exception: Approved by the user on 2026-08-18. This live tracker is exemp
 - Overall state: **Complete — 100% verified**
 - Started: **2026-08-18**
 - Last updated: **2026-12-20**
-- Next action: plan Phase 2 before implementing live commerce modules.
+- Next action: continue live catalog work through `PHASE_2_PLAN.md` and `PHASE_2_STATUS.md`.
 
 ## Progress Summary
 

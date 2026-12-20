@@ -21,7 +21,7 @@
 @if ($href && ! $isDisabled)
     <a {{ $attributes->class(['btn', $variantClass]) }} href="{{ $href }}">
         @if ($icon)<i class="ti {{ $icon }}" aria-hidden="true"></i>@endif
-        <span>{{ $slot }}</span>
+        @if ($slot->isNotEmpty())<span>{{ $slot }}</span>@endif
     </a>
 @else
     <button
@@ -36,6 +36,6 @@
         @elseif ($icon)
             <i class="ti {{ $icon }}" aria-hidden="true"></i>
         @endif
-        <span>{{ $slot }}</span>
+        @if ($slot->isNotEmpty())<span>{{ $slot }}</span>@endif
     </button>
 @endif

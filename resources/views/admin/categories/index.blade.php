@@ -5,8 +5,8 @@
 ])
 
 @section('page-actions')
-    <x-ui.button :href="route('admin.categories.create')" variant="accent" icon="ti-plus">دسته‌بندی جدید
-    </x-ui.button>@endsection
+    <x-ui.button :href="route('admin.categories.create')" variant="accent" icon="ti-plus">دسته‌بندی جدید</x-ui.button>
+@endsection
 
 @section('content')
     <x-ui.card>
@@ -33,38 +33,17 @@
                             :variant="$category->is_active ? 'success' : 'neutral'">{{ $category->is_active ? 'فعال' : 'غیرفعال' }}</x-ui.badge>
                     </td>
                     <td class="text-end">
-{{--                        <div class="d-inline-flex gap-2">--}}
-{{--                            <x-ui.button :href="route('admin.categories.edit', $category)" variant="secondary">ویرایش--}}
-{{--                            </x-ui.button>--}}
-{{--                            <form method="POST" action="{{ route('admin.categories.destroy', $category) }}"--}}
-{{--                                  onsubmit="return confirm('این دسته‌بندی حذف شود؟')">@csrf @method('DELETE')--}}
-{{--                                <x-ui.button type="submit" variant="danger">حذف</x-ui.button>--}}
-{{--                            </form>--}}
-{{--                        </div>--}}
                         <div class="d-inline-flex gap-2">
-                            <x-ui.button
-                                :href="route('admin.categories.edit', $category)"
-                                variant="secondary"
-                                icon="ti-pencil"
-                                title="ویرایش"
-                                aria-label="ویرایش"
-                                class="btn-icon"
-                            />
+                            <x-ui.button :href="route('admin.categories.edit', $category)" variant="secondary">ویرایش</x-ui.button>
                             <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('این دسته‌بندی حذف شود؟')">
                                 @csrf
                                 @method('DELETE')
-                                <x-ui.button
-                                    type="submit"
-                                    variant="danger"
-                                    icon="ti-trash"
-                                    title="حذف"
-                                    aria-label="حذف"
-                                    class="btn-icon"
-                                />
+                                <x-ui.button type="submit" variant="danger">حذف</x-ui.button>
                             </form>
                         </div>
                     </td>
-                </tr>@endforeach
+                </tr>
+            @endforeach
             <x-slot:footer>{{ $categories->links() }}</x-slot:footer>
         </x-ui.table>
     </x-ui.card>

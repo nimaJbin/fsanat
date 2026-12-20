@@ -116,3 +116,13 @@ Verification: temporary PHP 8.4.24 plus SQLite migration/seed; PHPUnit 25 tests/
 Environment note: Docker/PHP/Composer remain absent from host PATH. Verification used a temporary portable runtime and did not modify production data. Normal local development should still provision the repository Docker stack or supported host PHP/Composer.
 
 Tracking: detailed objective evidence and current Git handoff state are maintained in `../execution/PHASE_1_STATUS.md`.
+
+## Live Catalog Storefront Phase (Phase 2)
+
+Date: 2026-12-20
+
+Goal: complete the live storefront catalog browsing MVP on top of Phase 1 and admin catalog CRUD.
+
+Result: `/products`, `/products/{id}/{slug}` and `/categories/{id}/{slug}` are implemented with active-only queries, search/category/brand/sort filters, pagination, product detail gallery/fallback, breadcrumbs, category hierarchy, empty/not-found states and honest future-ordering wording. Homepage cards now link to live catalog pages and nested category counts include descendants. Legacy demo labels and fake countdown were removed from live catalog sections. Admin category actions use documented button variants and dead code was removed.
+
+Verification: PHPUnit 36 tests/193 assertions; Pint; PHP syntax lint; Vite production build with 120 modules; `npm audit` 0 vulnerabilities. Details: `../execution/PHASE_2_STATUS.md`.

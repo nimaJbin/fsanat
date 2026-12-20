@@ -1,8 +1,8 @@
 # Page Catalog
 
 Document ID: UI-PAGE-CATALOG
-Status: Phase 1 Baseline
-Version: 1.1
+Status: Phase 2 Catalog Verified
+Version: 1.2
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/ui-ux/README.md
 Dependencies: ../business/USER_JOURNEY_MAP.md, DESIGN_SYSTEM.md, DESIGN_TOKENS.md, COMPONENT_STANDARDS.md
@@ -14,7 +14,7 @@ Initial pages:
 
 | Page | Actor | System | Status |
 |---|---|---|---|
-| Public homepage | Visitor | Storefront preview | Phase 1 verified |
+| Public homepage | Visitor | Storefront, Catalog | Phase 2 verified |
 | Admin login | Staff | Auth | Phase 1 verified |
 | Admin dashboard | Staff | Admin preview | Phase 1 verified |
 | Change password | Staff | Auth | Phase 1 verified |
@@ -22,8 +22,9 @@ Initial pages:
 | Category management | Owner, Admin | Catalog | MVP implemented |
 | Product management | Staff | Product, Inventory | MVP implemented |
 | 403 / 404 | Any | Error handling | Phase 1 verified |
-| Product listing | Customer | Product, Category | Draft |
-| Product detail | Customer | Product, Inventory | Draft |
+| Product listing | Customer | Product, Category | Phase 2 verified |
+| Product detail | Customer | Product, Inventory | Phase 2 verified |
+| Category browsing | Customer | Category, Product | Phase 2 verified |
 | Checkout | Customer | Order, Payment | Draft |
 | Order management | Admin | Order, Payment, Shipping, Tabler | Draft |
 
@@ -34,4 +35,4 @@ and shared component standards before it can be marked complete.
 
 Admin UI rule: admin pages use Laravel Blade and Tabler Bootstrap 5 with minimal vanilla JavaScript. Filament, Nova, Backpack, paid admin packages, React, Vue, Inertia and first-version SPA architecture are rejected.
 
-The homepage catalog sections now read active categories, products, inventory and brands from the database and render honest empty states.
+The homepage catalog sections read active categories, products, inventory and brands from the database and link to verified listing, detail and category pages. Filter, stock, empty and not-found states are covered by Phase 2 tests.

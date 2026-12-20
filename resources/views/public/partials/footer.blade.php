@@ -11,11 +11,12 @@
         <section>
             <h2>دسترسی سریع</h2>
             <ul>
-                <li><a href="#categories">دسته‌بندی محصولات</a></li>
-                <li><a href="#featured">محصولات منتخب</a></li>
-                <li><a href="#offers">پیشنهادهای ویژه</a></li>
-                <li><a href="#brands">برندهای کاتالوگ</a></li>
-                <li><a href="#articles">مطالب تخصصی</a></li>
+                <li><a href="{{ route('products.index') }}">همهٔ محصولات</a></li>
+                <li><a href="{{ route('home') }}#categories">دسته‌بندی محصولات</a></li>
+                <li><a href="{{ route('home') }}#featured">محصولات منتخب</a></li>
+                <li><a href="{{ route('home') }}#offers">پیشنهادهای ویژه</a></li>
+                <li><a href="{{ route('home') }}#brands">برندهای کاتالوگ</a></li>
+                <li><a href="{{ route('home') }}#articles">مطالب تخصصی</a></li>
             </ul>
         </section>
         <section>
@@ -25,7 +26,7 @@
                 <li><a href="#support">شرایط ارسال</a></li>
                 <li><a href="#support">رویهٔ بازگشت کالا</a></li>
                 <li><a href="#support">سؤالات متداول</a></li>
-                <li><a href="#advice">درخواست مشاوره</a></li>
+                <li><a href="{{ route('home') }}#advice">درخواست مشاوره</a></li>
             </ul>
         </section>
         <section>
@@ -44,7 +45,7 @@
         </section>
     </div>
     <div class="container-xl storefront-footer__bottom">
-        <p>© {{ $home['copyright_year'] }} فروشگاه صنعت جوان — تمام حقوق محفوظ است.</p>
+        <p>© {{ now()->year }} فروشگاه صنعت جوان — تمام حقوق محفوظ است.</p>
         <nav aria-label="قوانین">
             <a href="#support">قوانین فروشگاه</a>
             <a href="#support">حریم خصوصی</a>

@@ -23,7 +23,11 @@ Phase 1 scenario groups:
 | Dashboard preview honesty and regions | Admin Dashboard | Automated + browser: pass |
 | Homepage RTL, SEO, structure and honesty | Storefront | Automated + browser: pass |
 | Desktop/mobile navigation and overflow | Admin, Storefront | Browser: pass |
+| Product listing filters, inactive exclusion, wildcard search | Storefront Catalog | Automated: pass |
+| Product detail rendering, hidden/mismatched 404, cost privacy | Storefront Catalog | Automated: pass |
+| Category hierarchy, descendant products, inactive 404 | Storefront Catalog | Automated: pass |
+| Homepage catalog links and nested product counts | Storefront Catalog | Automated: pass |
 
-Deferred scenarios: checkout, live product/order/inventory workflows and payments begin only after their backend phases exist.
+Deferred scenarios: checkout, live order/inventory workflows and payments begin only after their backend phases exist.
 
 Rule: scenarios must reference acceptance criteria and traceability rows before development tasks are closed.

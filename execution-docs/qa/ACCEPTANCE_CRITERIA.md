@@ -1,8 +1,8 @@
 # Acceptance Criteria
 
 Document ID: QA-ACCEPTANCE-CRITERIA
-Status: Phase 1 Baseline Verified
-Version: 1.0
+Status: Phase 2 Catalog Verified
+Version: 1.1
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/core/BUSINESS_RULES.md, project-wiki/systems
 Dependencies: ../core/BUSINESS_RULES.md, TEST_SCENARIOS.md
@@ -23,6 +23,10 @@ Purpose: define the verified Phase 1 acceptance baseline.
 | Catalog management | Authorized staff | Brand/category/product forms are submitted | Valid records and product relationships are persisted; invalid input is rejected | Catalog MVP |
 | Catalog permissions | Operator | Brand or category management is requested | Access is denied while product management remains available | Catalog MVP |
 | Live homepage catalog | Visitor | Homepage is opened | Only active database-backed products/categories/brands and real stock state appear | Catalog MVP |
+| Product listing | Visitor | `/products` or filters are requested | Only active products match filters/sort with pagination and an honest empty state; invalid filters do not leak hidden data | Phase 2 P2.1/P2.6 |
+| Product detail | Visitor | Active product route is opened | Product, price, stock, category links and images render; inactive or mismatched id/slug returns 404 and base cost is not queried publicly | Phase 2 P2.2 |
+| Category browsing | Visitor | Active category route is opened | Active breadcrumbs/children and descendant products render; inactive or mismatched category returns 404 | Phase 2 P2.3 |
+| Homepage catalog links | Visitor | Homepage is opened with nested catalog data | Cards link to catalog pages and root category counts include descendant products | Phase 2 P2.4 |
 
 Rules:
 

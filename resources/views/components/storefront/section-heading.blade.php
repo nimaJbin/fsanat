@@ -1,4 +1,4 @@
-@props(['title', 'id', 'link', 'eyebrow' => null, 'subtitle' => null])
+@props(['title', 'id', 'link', 'href' => '#categories', 'eyebrow' => null, 'subtitle' => null])
 <header class="storefront-section-heading">
     <div class="storefront-section-heading__title">
         @if($eyebrow)
@@ -12,5 +12,5 @@
             <p class="storefront-section-heading__subtitle">{{ $subtitle }}</p>
         @endif
     </div>
-    <a href="#categories">{{ $link }}<i class="ti ti-chevron-left" aria-hidden="true"></i></a>
+    <a href="{{ $href }}">{{ $link }}<i class="ti ti-chevron-left" aria-hidden="true"></i></a>
 </header>

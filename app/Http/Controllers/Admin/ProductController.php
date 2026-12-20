@@ -67,10 +67,17 @@ class ProductController extends Controller
 
     private function formData(Product $product): array
     {
+        $currentCategoryIds = $product->exists ? $product->categories->pluck('id')->all() : [];
+
         return [
             'product' => $product,
             'brands' => Brand::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id'),
-            'categories' => Category::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id'),
+            'categories' => Category::query()
+                ->where(function ($query) use ($currentCategoryIds): void {
+                    $query->where('is_active', true)->orWhereIn('id', $currentCategoryIds);
+                })
+                ->orderBy('name')
+                ->pluck('name', 'id'),
             'statuses' => collect(ProductStatus::cases())
                 ->mapWithKeys(fn (ProductStatus $status): array => [$status->value => $status->label()]),
         ];
