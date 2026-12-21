@@ -3,12 +3,13 @@
 docker compose up -d
 docker compose up -d --build
 -----------------------------------------------
+لاگ ها
 docker compose logs -f app
 docker compose logs -f mysql
------------------------------------------------
-لاگ دیتابیس
 docker logs fsanat_mysql -f
 -----------------------------------------------
+docker compose exec app php artisan optimize:clear
+docker compose exec app php artisan db:seed --class=AdminUserSeeder
 docker compose exec app php artisan migrate
 docker compose exec app php artisan migrate:status
 docker compose exec app php artisan storage:link
