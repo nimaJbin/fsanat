@@ -1,5 +1,6 @@
 import './bootstrap';
 import '@tabler/core/dist/js/tabler.min.js';
+import './password-toggle';
 
 const adminApp = document.querySelector('#admin-app');
 const sidebarToggle = document.querySelector('#admin-sidebar-toggle');

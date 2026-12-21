@@ -26,6 +26,10 @@ Rules:
   A view should normally have one visually dominant primary action.
 - Form labels remain visible. Placeholder text is not a label. Errors identify
   the field and explain the correction in Persian.
+- Every shared password input provides an eye button that toggles visibility,
+  updates its accessible label/state, and remains keyboard accessible. This
+  behavior is implemented once in the shared input component and applies to
+  login, registration and password-change forms.
 - Tables must support RTL alignment, narrow screens, loading, empty results and
   pagination. Do not rely on horizontal overflow as the only mobile strategy.
 - Product price, discount and inventory use consistent formatting everywhere.

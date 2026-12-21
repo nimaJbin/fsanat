@@ -46,6 +46,17 @@ class ComponentRenderTest extends TestCase
         $this->assertStringContainsString('type="checkbox"', $html);
     }
 
+    public function test_password_input_renders_shared_visibility_toggle(): void
+    {
+        $html = Blade::render(<<<'BLADE'
+            <x-ui.input name="password" label="رمز عبور" type="password" required />
+        BLADE);
+
+        $this->assertStringContainsString('data-password-toggle="field-password"', $html);
+        $this->assertStringContainsString('aria-label="نمایش رمز عبور"', $html);
+        $this->assertStringContainsString('ti-eye', $html);
+    }
+
     public function test_data_state_and_overlay_components_render(): void
     {
         $html = Blade::render(<<<'BLADE'

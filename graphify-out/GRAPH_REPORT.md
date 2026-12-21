@@ -1,17 +1,17 @@
 # Graph Report - fsanat  (2026-12-21)
 
 ## Corpus Check
-- 396 files · ~102,338 words
+- 396 files · ~102,327 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 13 file(s) not represented in the graph (top: (none) 9, .example 1, .conf 1)
 
 ## Summary
-- 2329 nodes · 3751 edges · 259 communities (106 shown, 153 thin omitted)
+- 2327 nodes · 3752 edges · 254 communities (104 shown, 150 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 121 edges (avg confidence: 0.84)
 - Token cost: 30,520 input · 22,760 output
 
 ## Graph Freshness
-- Built from commit: `92d732a0`
+- Built from commit: `1595e5f3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -21,20 +21,20 @@
 - CategoryRequest
 - Phase 1 plan
 - Dynamic Freeze System
-- Customer data models
+- Illuminate\Database\Eloquent\Relations\BelongsTo
 - Auth and policies
 - Admin panel structure
 - Frontend dependencies
-- Product
-- Customer flow tests
+- SaveProduct.php
+- TestCase
 - Product rules
 - Reporting system doc
 - Illuminate\Http\RedirectResponse
 - Import pipeline doc
 - Order business rules
 - Ticketing system doc
-- PaymentStatus
-- Illuminate\Contracts\View\View
+- ApprovalController.php
+- Controller
 - Database vision
 - Project decisions
 - Brand management
@@ -50,11 +50,11 @@
 - Catalog inventory models
 - Tech stack decisions
 - Project roadmap
-- App wiring navigation
+- AppServiceProvider.php
 - API and UI catalogs
 - Product scope
 - Wiki taxonomy system
-- Session cart
+- Cart
 - Notification system doc
 - Auth permission wiki
 - Database seeders
@@ -62,7 +62,7 @@
 - Admin Panel System
 - Ticket
 - Order
-- Product status and detail
+- ImportCatalog.php
 - Category system doc
 - Customer system doc
 - Inventory system detail
@@ -75,16 +75,16 @@
 - Payment pending integration
 - Design system tokens
 - Phase 1 status
-- UserRole
-- Dashboard and routes
+- UserFactory.php
+- Admin/ProductController.php
 - Checkout controllers
 - Enums and state machines
 - Catalog status docs
 - Wiki documentation indexes
 - Architecture principles
 - Authentication tests
-- Payment gateway manager
-- AdminAuthenticatedSessionController.php
+- Admin/TicketController.php
+- PasswordController.php
 - composer.json
 - ApprovalFreezeAuditNotificationTest.php
 - Sample seeder concepts
@@ -98,13 +98,13 @@
 - Phase 2 plan
 - Core vision scope
 - Automation event queues
-- Customer/TicketController.php
+- Illuminate\Contracts\View\View
 - Phase 1 objective ledger
-- Component render tests
+- OrderItem
 - Wiki decision log
 - Agent graphify rules
-- Order management tests
-- Inventory movement types
+- GetHomePageCatalog.php
+- Illuminate\Foundation\Http\FormRequest
 - ApprovalStatus
 - Illuminate\Contracts\Pagination\LengthAwarePaginator
 - Seeded catalog concepts
@@ -112,10 +112,9 @@
 - Payment integration doc
 - Wiki project rules
 - Admin/WalletController.php
-- Admin shell tests
+- Illuminate\Validation\Rule
 - Engineering constraints
-- SaveProduct.php
-- Shipment
+- Illuminate\Database\Eloquent\Model
 - ShippingController.php
 - Docker compose stack
 - Docker nginx service
@@ -130,18 +129,18 @@
 - Illuminate\Database\Migrations\Migration
 - Checkout flow tests
 - Admin layouts
-- Illuminate\Foundation\Http\FormRequest
+- CheckoutRequest
 - AuditLog
 - Mysql environment
 - Phpmyadmin environment
 - Healthcheck config
 - Roadmap milestones
-- AppServiceProvider.php
+- AppNotification
 - Illuminate\Support\Facades\Schema
 - Storefront layout
 - Unit example test
-- Payment
-- Illuminate\Validation\Rule
+- Phase Implementation Log
+- AdjustWalletRequest
 - Shared glossary
 - Project rules
 - Systems documentation
@@ -179,9 +178,8 @@
 - products/show storefront view
 - Docker Compose Stack config
 - CustomerLoginRequest
-- PaymentGateway
+- Payment provider pending owner input
 - UpdateUserRequest
-- ManualPaymentGateway.php
 - 0001_01_01_000002_create_jobs_table.php
 - ApprovalDecisionRequest
 - CreateShipmentRequest
@@ -194,6 +192,7 @@
 - StoreTicketRequest
 - TicketReplyRequest
 - UpdateProfileRequest
+- Product
 - 0001_01_01_000001_create_cache_table.php
 - 2026_06_18_000001_add_username_to_users_table.php
 - 2026_08_18_000001_add_staff_access_fields_to_users_table.php
@@ -202,12 +201,8 @@
 - 2026_09_05_000004_create_order_tables.php
 - 2026_09_05_000005_create_payment_and_shipment_tables.php
 - 2026_12_04_000001_adapt_catalog_tables_for_real_data.php
-- ADR-0001 — Interim Manual Payment Gateway
 - MVP Completion Plan
 - MVP Completion Status
-- Q: Why does معرفی پروژه connect Wiki documentation indexes to Admin panel structure, Database vision, System glossary, Tech stack decisions, Product scope, Project vision wiki, Wiki architecture and Wiki decision log?
-- TicketImportProfileUserTest
-- UpdateUser
 - 2026_12_22_000002_create_app_notifications_table.php
 - 2026_12_22_000003_create_wallet_transactions_table.php
 - 2026_12_22_000004_create_tickets_table.php
@@ -240,23 +235,23 @@
 3. `Controller` - 56 edges
 4. `Order` - 55 edges
 5. `Category` - 40 edges
-6. `TestCase` - 34 edges
+6. `TestCase` - 32 edges
 7. `ProductStatus` - 28 edges
 8. `UserRole` - 28 edges
-9. `ApprovalStatus` - 25 edges
-10. `Brand` - 25 edges
+9. `Brand` - 25 edges
+10. `Ticket` - 25 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Decision` --references--> `PaymentGateway`  [INFERRED]
-  execution-docs/adr/ADR-0001-manual-payment-interim.md → app/Contracts/PaymentGateway.php
+- `Product delivery constraints` --semantically_similar_to--> `Pre-existing User-Owned Working Tree Changes`  [INFERRED] [semantically similar]
+  AGENTS.md → execution-docs/execution/PHASE_1_STATUS.md
 - `ADR and Environment Configuration Rule for Credentials` --semantically_similar_to--> `Product delivery constraints`  [INFERRED] [semantically similar]
   execution-docs/development/INTEGRATION_CATALOG.md → AGENTS.md
 - `Decision` --references--> `PaymentInitiation`  [INFERRED]
   execution-docs/adr/ADR-0001-manual-payment-interim.md → app/Data/PaymentInitiation.php
 - `Decision` --references--> `Payment`  [INFERRED]
   execution-docs/adr/ADR-0001-manual-payment-interim.md → app/Models/Payment.php
-- `Product delivery constraints` --semantically_similar_to--> `Pre-existing User-Owned Working Tree Changes`  [INFERRED] [semantically similar]
-  AGENTS.md → execution-docs/execution/PHASE_1_STATUS.md
+- `Decision` --references--> `PaymentGateway`  [INFERRED]
+  execution-docs/adr/ADR-0001-manual-payment-interim.md → app/Contracts/PaymentGateway.php
 
 ## Import Cycles
 - None detected.
@@ -274,7 +269,7 @@
 - **MVP Data Model Contract** — execution_docs_architecture_database_vision_mvp_domains, execution_docs_domain_entity_catalog_initial_entities, execution_docs_domain_relationship_matrix_relationship_matrix, execution_docs_domain_field_matrix_field_matrix, execution_docs_domain_enum_catalog_enum_catalog [INFERRED 0.85]
 - **Phase Plan, Status and Implementation Log Delivery Chain** — execution_docs_execution_phase_1_plan_doc, execution_docs_execution_phase_1_status_doc, execution_docs_changelog_phase_implementation_log_phase_implementation_log, execution_docs_execution_phase_2_plan_doc, execution_docs_changelog_phase_implementation_log_live_catalog_phase [INFERRED 0.90]
 
-## Communities (259 total, 153 thin omitted)
+## Communities (254 total, 150 thin omitted)
 
 ### Community 0 - "Illuminate\Database\Schema\Blueprint"
 Cohesion: 0.22
@@ -292,13 +287,9 @@ Nodes (45): 10. Phase 1.6 — Public Storefront Homepage, 11. Phase 1.7 — Qual
 Cohesion: 0.10
 Nodes (20): 10. Inventory Relation, 11. Order Workflow Relation, 12. Admin Panel Relation, 13. Auditability, 14. Notification Relation, 15. Reporting Relation, 16. Future AI Relation, 17. Out of Scope (+12 more)
 
-### Community 5 - "Customer data models"
-Cohesion: 0.09
-Nodes (6): Address, AppNotification, CustomerProfile, InventoryMovement, OrderItem, TicketMessage
-
 ### Community 6 - "Auth and policies"
 Cohesion: 0.09
-Nodes (9): UpdateAdminPassword, {closure#1}(), UpdateCustomerProfile, User, BrandPolicy, CategoryPolicy, OrderPolicy, ProductPolicy (+1 more)
+Nodes (9): {closure#1}(), {closure#1}(), UpdateCustomerProfile, UpdateUser, User, BrandPolicy, CategoryPolicy, ShippingPolicy (+1 more)
 
 ### Community 7 - "Admin panel structure"
 Cohesion: 0.07
@@ -308,13 +299,13 @@ Nodes (27): 10. Order Management Structure, 11. Approval Workflow Structure, 12.
 Cohesion: 0.09
 Nodes (25): dependencies, bootstrap@^5.3.8, @tabler/core@^1.4.0, @tabler/icons-webfont@^3.46.0, vazirmatn@^33.0.3, devDependencies, axios@^1.7.4, concurrently@^9.0.1 (+17 more)
 
-### Community 9 - "Product"
-Cohesion: 0.11
-Nodes (7): {closure#1}(), SaveProduct, {closure#1}(), ProductController, ProductRequest, Product, GetProducts
-
-### Community 10 - "Customer flow tests"
+### Community 9 - "SaveProduct.php"
 Cohesion: 0.12
-Nodes (6): CatalogManagementTest, CustomerAuthTest, RealCatalogSeederTest, ExampleTest, HomepageTest, TestCase
+Nodes (3): {closure#1}(), SaveProduct, ProductRequest
+
+### Community 10 - "TestCase"
+Cohesion: 0.05
+Nodes (20): ProductStatus, Active, Draft, Frozen, Inactive, Unavailable, UserRole, Admin (+12 more)
 
 ### Community 11 - "Product rules"
 Cohesion: 0.09
@@ -326,7 +317,7 @@ Nodes (22): 10. Inventory Relation, 11. Order Relation, 12. Profit Relation, 13.
 
 ### Community 13 - "Illuminate\Http\RedirectResponse"
 Cohesion: 0.09
-Nodes (11): LoginCustomer, LogoutAdmin, LogoutCustomer, RegisterCustomer, NotificationController, ProductFreezeController, AuthController, CartController (+3 more)
+Nodes (11): LoginAdmin, LoginCustomer, LogoutAdmin, LogoutCustomer, RegisterCustomer, AdminAuthenticatedSessionController, ProductFreezeController, AuthController (+3 more)
 
 ### Community 14 - "Import pipeline doc"
 Cohesion: 0.09
@@ -340,13 +331,13 @@ Nodes (22): 10. Expiration & Cancellation Rules, 11. Dynamic Freeze Relation, 12
 Cohesion: 0.09
 Nodes (21): 10. Order Workflow Relation, 11. Wallet Relation, 12. Notification Relation, 13. Operational Logging, 14. Auditability, 15. Future Automation, 16. Future Subscription Relation, 17. Performance Philosophy (+13 more)
 
-### Community 17 - "PaymentStatus"
-Cohesion: 0.25
-Nodes (6): PaymentStatus, Canceled, Failed, Paid, Pending, Refunded
+### Community 17 - "ApprovalController.php"
+Cohesion: 0.14
+Nodes (5): ApprovalController, OrderController, GetApprovals, GetOrder, GetOrders
 
-### Community 18 - "Illuminate\Contracts\View\View"
+### Community 18 - "Controller"
 Cohesion: 0.11
-Nodes (10): ApprovalController, ImportController, OrderController, ReportController, Controller, WalletController, HomeController, GetOrder (+2 more)
+Nodes (7): DashboardController, ReportController, Controller, WalletController, HomeController, GetDashboardOverview, GetReports
 
 ### Community 19 - "Database vision"
 Cohesion: 0.10
@@ -357,11 +348,11 @@ Cohesion: 0.10
 Nodes (21): 4. Initial Project Decisions, DECISION-001 - Documentation-first architecture, DECISION-002 - English documentation policy, DECISION-003 - Modular architecture direction, DECISION-004 - Docker-first development, DECISION-005 - Laravel-first backend strategy, DECISION-006 - Node.js reserved for specialized future services, DECISION-007 - No realtime-first architecture (+13 more)
 
 ### Community 21 - "Brand management"
-Cohesion: 0.15
-Nodes (5): SaveBrand, BrandController, BrandRequest, Brand, GetBrands
+Cohesion: 0.22
+Nodes (3): SaveBrand, BrandController, Brand
 
 ### Community 22 - "Storefront catalog controllers"
-Cohesion: 0.15
+Cohesion: 0.17
 Nodes (5): CategoryController, ProductController, GetProductDetail, GetProducts, GetStorefrontFilters
 
 ### Community 23 - "Business rules"
@@ -373,16 +364,12 @@ Cohesion: 0.10
 Nodes (20): 10. Inventory Approval Workflow, 11. Order Workflow Relation, 12. Product System Relation, 13. Profit Calculation Relation, 14. Dynamic Freeze Relation, 15. Import Pipeline Relation, 16. Reporting Relation, 17. Out of Scope (+12 more)
 
 ### Community 25 - "OrderStatus"
-Cohesion: 0.09
+Cohesion: 0.12
 Nodes (14): CreateShipment, OrderPaymentStatus, Failed, Paid, Pending, Refunded, Unpaid, OrderStatus (+6 more)
 
 ### Community 26 - "Access middleware"
 Cohesion: 0.15
 Nodes (6): EnsureActiveStaff, EnsureCustomer, {closure#1}(), {closure#2}(), {closure#3}(), {closure#4}()
-
-### Community 27 - "Homepage catalog query"
-Cohesion: 0.13
-Nodes (4): {closure#1}(), {closure#5}(), GetHomePageCatalog, ProductCardPresenter
 
 ### Community 28 - "System glossary"
 Cohesion: 0.11
@@ -393,7 +380,7 @@ Cohesion: 0.11
 Nodes (19): 10. Permission & Security Relation, 11. Auditability, 12. Reporting Relation, 13. Future Subscription Relation, 14. Future AI Relation, 15. Performance Philosophy, 16. Out of Scope, 17. Open Decisions (+11 more)
 
 ### Community 30 - "Category management"
-Cohesion: 0.17
+Cohesion: 0.20
 Nodes (4): SaveCategory, CategoryController, Category, GetCategories
 
 ### Community 32 - "Tech stack decisions"
@@ -403,6 +390,10 @@ Nodes (17): 10. Docker & Deployment Direction, 11. Realtime Strategy, 12. Extern
 ### Community 33 - "Project roadmap"
 Cohesion: 0.11
 Nodes (17): 10. Technical Roadmap, 11. Documentation Roadmap, 12. Operational Roadmap, 13. Open Research Areas, 14. Out of Scope, 15. Open Decisions, 16. Changelog, 1. Purpose (+9 more)
+
+### Community 34 - "AppServiceProvider.php"
+Cohesion: 0.07
+Nodes (3): AppServiceProvider, GetAdminNavigation, ComponentRenderTest
 
 ### Community 35 - "API and UI catalogs"
 Cohesion: 0.15
@@ -416,6 +407,10 @@ Nodes (17): 10. Commerce & Financial Scope, 11. Inventory & Operational Scope, 1
 Cohesion: 0.12
 Nodes (17): 10. Import Pipeline Compatibility, 11. Reporting Relation, 12. Dynamic Freeze Relation, 13. Future AI Relation, 14. Out of Scope, 15. Open Decisions, 16. Changelog, 1. Purpose (+9 more)
 
+### Community 38 - "Cart"
+Cohesion: 0.06
+Nodes (19): {closure#1}(), PlaceOrder, PaymentGateway, PaymentInitiation, PaymentStatus, Canceled, Failed, Paid (+11 more)
+
 ### Community 39 - "Notification system doc"
 Cohesion: 0.12
 Nodes (15): 10. Events, 11. Permissions, 12. Edge Cases, 13. Future Considerations, 1. Purpose, 2. Business Goal, 3. Actors, 4. User Stories (+7 more)
@@ -425,7 +420,7 @@ Cohesion: 0.12
 Nodes (15): 10. Audit & Activity Logging, 11. Future Subscription Access, 12. Future Security Expansion, 13. Open Decisions, 14. Changelog, 1. Purpose, 2. Authentication Philosophy, 3. Authorization Philosophy (+7 more)
 
 ### Community 41 - "Database seeders"
-Cohesion: 0.20
+Cohesion: 0.21
 Nodes (4): AdminUserSeeder, DatabaseSeeder, {closure#1}(), RealCatalogSeeder
 
 ### Community 42 - "Order entity relationships"
@@ -437,16 +432,16 @@ Cohesion: 0.07
 Nodes (29): 10. Events, 11. Permissions, 12. Edge Cases, 13. Future Considerations, 1. Purpose, 2. Business Goal, 3. Actors, 4. User Stories (+21 more)
 
 ### Community 44 - "Ticket"
-Cohesion: 0.08
-Nodes (10): {closure#1}(), ImportCatalog, {closure#1}(), CreateTicket, {closure#1}(), UpdateTicketStatus, ImportBatch, Ticket (+2 more)
+Cohesion: 0.11
+Nodes (7): {closure#1}(), CreateTicket, {closure#1}(), UpdateTicketStatus, Ticket, TicketPolicy, TicketImportProfileUserTest
 
 ### Community 45 - "Order"
-Cohesion: 0.13
-Nodes (8): {closure#1}(), UpdateOrder, OrderApprovalChanged, PaymentConfirmed, ShipmentChanged, RecordAppNotification, Order, GetCustomerOrder
+Cohesion: 0.12
+Nodes (9): {closure#1}(), UpdateOrder, OrderApprovalChanged, PaymentConfirmed, ShipmentChanged, RecordAppNotification, Order, Shipment (+1 more)
 
-### Community 46 - "Product status and detail"
-Cohesion: 0.22
-Nodes (7): ProductStatus, Active, Draft, Frozen, Inactive, Unavailable, {closure#2}()
+### Community 46 - "ImportCatalog.php"
+Cohesion: 0.23
+Nodes (3): {closure#1}(), ImportCatalog, ImportBatch
 
 ### Community 47 - "Category system doc"
 Cohesion: 0.14
@@ -485,52 +480,52 @@ Cohesion: 0.10
 Nodes (20): 10. Manual Cost Registration, 11. Wallet Relation, 12. Reporting Philosophy, 13. Profit Settlement Tracking, 14. Auditability, 15. Hesabfa Relation, 16. Future AI Relation, 17. Out of Scope (+12 more)
 
 ### Community 56 - "Payment pending integration"
-Cohesion: 0.16
-Nodes (7): Phase 3 Customer Checkout and Order Operations Plan (EXEC-PHASE-3-PLAN), Phase 3 Live Implementation Status (EXEC-PHASE-3-STATUS), Customer order queries scoped to user_id, PaymentGateway contract and PaymentInitiation DTO, Inventory System (SYS-INVENTORY), Stock movements and optimistic versioning, Checkout records pending manual payment
+Cohesion: 0.19
+Nodes (5): Phase 3 Customer Checkout and Order Operations Plan (EXEC-PHASE-3-PLAN), Phase 3 Live Implementation Status (EXEC-PHASE-3-STATUS), Customer order queries scoped to user_id, Inventory System (SYS-INVENTORY), Stock movements and optimistic versioning
 
 ### Community 57 - "Design system tokens"
 Cohesion: 0.18
 Nodes (9): Component Standards, Interaction State Coverage, Design System, Industrial Precision, Color, Design Tokens, Geometry, Semantic Visual Values (+1 more)
 
 ### Community 58 - "Phase 1 status"
-Cohesion: 0.17
-Nodes (15): Graphify Knowledge Graph Workflow, Frontend Phase 1 - Foundation, Admin and Storefront, Phase 1 - Laravel Docker Bootstrap, Phase Implementation Log, Phase 1.7 Quality, Verification and Handoff, Current Position, Current Risks and Blockers, Decision Record Applied to This Phase (+7 more)
-
-### Community 59 - "UserRole"
-Cohesion: 0.10
-Nodes (7): {closure#1}(), UserRole, Admin, Customer, Operator, Owner, UserFactory
+Cohesion: 0.24
+Nodes (12): Graphify Knowledge Graph Workflow, Phase 1.7 Quality, Verification and Handoff, Current Position, Current Risks and Blockers, Decision Record Applied to This Phase, Phase 1 Status - Live Implementation Status, Next Objective, Phase 1 — Live Implementation Status (+4 more)
 
 ### Community 61 - "Checkout controllers"
-Cohesion: 0.26
-Nodes (3): CheckoutController, GetCustomerOrders, ProfileCompletion
+Cohesion: 0.20
+Nodes (4): CheckoutController, GetCustomerOrder, GetCustomerOrders, ProfileCompletion
 
 ### Community 62 - "Enums and state machines"
 Cohesion: 0.23
 Nodes (12): approval_status Enum: not_required, pending, approved, rejected, Enum Catalog, inventory_movement_type Enum: receipt, adjustment, reservation, release, sale, return, order_payment_status Enum: unpaid, pending, paid, failed, refunded, order_status Enum: pending, processing, completed, canceled, expired, payment_status Enum: pending, paid, failed, canceled, refunded, shipment_status Enum: pending, shipped, delivered, canceled, Inventory State Machine (+4 more)
 
 ### Community 63 - "Catalog status docs"
-Cohesion: 0.21
+Cohesion: 0.23
 Nodes (7): Phase 2 Live Implementation Status (EXEC-PHASE-2-STATUS), Product media upload/admin management, Adjacency-list hierarchy with cycle guard, Product System (SYS-PRODUCT), Product image gallery and approved fallback, myData readme — Persian data-import note, Category data import note
 
 ### Community 64 - "Wiki documentation indexes"
-Cohesion: 0.18
-Nodes (7): معرفی پروژه, Architecture Documentation, Changelog Documentation, Core Documentation, Documentation Rules, Fsanat Documentation, Structure
+Cohesion: 0.17
+Nodes (8): معرفی پروژه, Architecture Documentation, Changelog Documentation, زبان مستندات, Core Documentation, Documentation Rules, Fsanat Documentation, Structure
 
 ### Community 65 - "Architecture principles"
 Cohesion: 0.42
 Nodes (11): Permission-Aware Access Control, Flexible Product Discovery, Scoped Operational Freeze, Reviewable Import Pipeline, Website Inventory Control, Auditable Order Lifecycle, Extensible Product Model, Website Profit Calculation (+3 more)
 
-### Community 68 - "AdminAuthenticatedSessionController.php"
-Cohesion: 0.17
-Nodes (5): LoginAdmin, AdminAuthenticatedSessionController, PasswordController, AdminLoginRequest, UpdatePasswordRequest
+### Community 67 - "Admin/TicketController.php"
+Cohesion: 0.33
+Nodes (3): ReplyToTicket, TicketController, GetTickets
+
+### Community 68 - "PasswordController.php"
+Cohesion: 0.24
+Nodes (3): UpdateAdminPassword, PasswordController, UpdatePasswordRequest
 
 ### Community 69 - "composer.json"
 Cohesion: 0.04
 Nodes (46): pestphp/pest-plugin, php-http/discovery, autoload, autoload-dev, psr-4, psr-4, dev-master, config (+38 more)
 
 ### Community 70 - "ApprovalFreezeAuditNotificationTest.php"
-Cohesion: 0.16
-Nodes (5): {closure#1}(), DecideApproval, RecordAudit, ToggleProductFreeze, MarkNotificationRead
+Cohesion: 0.11
+Nodes (13): {closure#1}(), DecideApproval, RecordAudit, {closure#1}(), ToggleProductFreeze, MarkNotificationRead, InventoryMovementType, Adjustment (+5 more)
 
 ### Community 71 - "Sample seeder concepts"
 Cohesion: 0.18
@@ -576,9 +571,9 @@ Nodes (9): Admin Catalog Management Journey, Admin Order Operations Journey, Cus
 Cohesion: 0.28
 Nodes (5): Automation Catalog, Workflow Automation Candidates, Commerce Domain Events, Event Catalog, Queue Catalog
 
-### Community 83 - "Customer/TicketController.php"
-Cohesion: 0.19
-Nodes (5): ReplyToTicket, TicketController, TicketController, GetTickets, GetCustomerTickets
+### Community 83 - "Illuminate\Contracts\View\View"
+Cohesion: 0.17
+Nodes (4): ImportController, TicketController, GetImportBatches, GetCustomerTickets
 
 ### Community 84 - "Phase 1 objective ledger"
 Cohesion: 0.22
@@ -589,20 +584,16 @@ Cohesion: 0.22
 Nodes (8): 1. Purpose, 2. Decision Logging Rules, 3. Decision Status Types, 5. Future Decision Guidelines, 6. Open Decisions, 7. Deprecated Decisions, 8. Changelog, Decision Log
 
 ### Community 87 - "Agent graphify rules"
-Cohesion: 0.25
-Nodes (7): Agent Instructions, Enforcement, graphify, Product delivery constraints, Required reading, MVP Database Stack: MySQL 8, bigint IDs, string states, integer Rial, explicit FKs, timestamps, Pre-existing User-Owned Working Tree Changes
-
-### Community 89 - "Inventory movement types"
-Cohesion: 0.25
-Nodes (7): InventoryMovementType, Adjustment, Receipt, Release, Reservation, Return, Sale
+Cohesion: 0.29
+Nodes (6): Agent Instructions, Enforcement, graphify, Product delivery constraints, Required reading, MVP Database Stack: MySQL 8, bigint IDs, string states, integer Rial, explicit FKs, timestamps
 
 ### Community 90 - "ApprovalStatus"
 Cohesion: 0.25
 Nodes (6): ApprovalStatus, Approved, NotRequired, Pending, Rejected, ApprovalFreezeAuditNotificationTest
 
 ### Community 91 - "Illuminate\Contracts\Pagination\LengthAwarePaginator"
-Cohesion: 0.14
-Nodes (5): AuditLogController, UserController, GetAdminUsers, GetApprovals, GetAuditLogs
+Cohesion: 0.10
+Nodes (7): AuditLogController, NotificationController, UserController, GetAdminUsers, GetAuditLogs, GetBrands, GetNotifications
 
 ### Community 92 - "Seeded catalog concepts"
 Cohesion: 0.39
@@ -617,12 +608,16 @@ Cohesion: 0.25
 Nodes (6): Phase 3 - Customer Checkout and Order Operations, Integration Catalog, External Integration Registry: Payment, Shipping, Accounting, Notification, Payment Entity, Payment Fields: provider, status, amount, authority/reference, response, timestamps, Order has many Payments
 
 ### Community 95 - "Wiki project rules"
-Cohesion: 0.22
-Nodes (8): Changelog, Owner Draft Rules, زبان مستندات, قوانین تغییر مستندات, قوانین مدیریت تغییر, قوانین معماری, قوانین منطق مالی, قوانین کدنویسی
+Cohesion: 0.25
+Nodes (7): Changelog, Owner Draft Rules, قوانین تغییر مستندات, قوانین مدیریت تغییر, قوانین معماری, قوانین منطق مالی, قوانین کدنویسی
 
 ### Community 98 - "Engineering constraints"
 Cohesion: 0.29
 Nodes (3): Application structure, Phase 2 - Application Skeleton & Admin Authentication, Phase 1.2 Admin Authentication and Access Security
+
+### Community 99 - "Illuminate\Database\Eloquent\Model"
+Cohesion: 0.18
+Nodes (4): {closure#5}(), Address, CustomerProfile, ProductImage
 
 ### Community 102 - "Docker compose stack"
 Cohesion: 0.29
@@ -641,7 +636,7 @@ Cohesion: 0.10
 Nodes (9): AdjustWallet, RecordWalletAudit, DispatchShipmentChanged, UpdateShipment, ShipmentStatus, Canceled, Delivered, Pending (+1 more)
 
 ### Community 108 - "WalletTransaction"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (6): {closure#1}(), WalletTransaction, GetCustomerWallet, {closure#2}(), {closure#3}(), {closure#4}()
 
 ### Community 109 - "Docker mysql service"
@@ -676,17 +671,13 @@ Nodes (5): interval, retries, test, timeout, healthcheck
 Cohesion: 0.50
 Nodes (3): layouts.app, public.partials.footer, public.partials.header
 
-### Community 126 - "Payment"
-Cohesion: 0.43
-Nodes (3): PaymentInitiation, Payment, Decision
+### Community 126 - "Phase Implementation Log"
+Cohesion: 0.33
+Nodes (4): Frontend Phase 1 - Foundation, Admin and Storefront, Phase 1 - Laravel Docker Bootstrap, Phase Implementation Log, Docker Compose Development Workflow
 
 ### Community 206 - "0001_01_01_000002_create_jobs_table.php"
 Cohesion: 0.33
 Nodes (3): {closure#1}(), {closure#2}(), {closure#3}()
-
-### Community 227 - "ADR-0001 — Interim Manual Payment Gateway"
-Cohesion: 0.40
-Nodes (4): ADR-0001 — Interim Manual Payment Gateway, Alternatives, Consequences, Context
 
 ### Community 228 - "MVP Completion Plan"
 Cohesion: 0.40
@@ -696,29 +687,25 @@ Nodes (4): Goal, MVP Completion Plan, Rules, Work Packages
 Cohesion: 0.40
 Nodes (4): Checklist, Current Position, Excluded From This MVP, MVP Completion Status
 
-### Community 230 - "Q: Why does معرفی پروژه connect Wiki documentation indexes to Admin panel structure, Database vision, System glossary, Tech stack decisions, Product scope, Project vision wiki, Wiki architecture and Wiki decision log?"
-Cohesion: 0.40
-Nodes (4): Answer, Outcome, Q: Why does معرفی پروژه connect Wiki documentation indexes to Admin panel structure, Database vision, System glossary, Tech stack decisions, Product scope, Project vision wiki, Wiki architecture and Wiki decision log?, Source Nodes
-
 ## Knowledge Gaps
-- **123 isolated node(s):** `NotRequired`, `Pending`, `Approved`, `Rejected`, `Receipt` (+118 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1223 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **153 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **123 isolated node(s):** `Canceled`, `Delivered`, `Pending`, `Shipped`, `admin.partials.flash` (+118 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1220 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **150 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `User` connect `Auth and policies` to `Customer data models`, `Product`, `Customer flow tests`, `Illuminate\Http\RedirectResponse`, `OrderStatus`, `Catalog inventory models`, `App wiring navigation`, `Ticket`, `Order`, `UserRole`, `Checkout controllers`, `Payment gateway manager`, `ApprovalFreezeAuditNotificationTest.php`, `Customer/TicketController.php`, `ApprovalStatus`, `Illuminate\Contracts\Pagination\LengthAwarePaginator`, `Admin/WalletController.php`, `Admin shell tests`, `SaveProduct.php`, `Shipment`, `Product image tests`, `ShipmentStatus`, `WalletTransaction`, `UpdateUser`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
-- **What connects `NotRequired`, `Pending`, `Approved` to the rest of the system?**
+- **Why does `معرفی پروژه` connect `Wiki documentation indexes` to `Admin panel structure`, `Database vision`, `System glossary`, `Tech stack decisions`, `Product scope`, `Project vision wiki`, `Wiki architecture`, `Wiki decision log`?**
+  _High betweenness centrality (0.040) - this node is a cross-community bridge._
+- **What connects `Canceled`, `Delivered`, `Pending` to the rest of the system?**
   _123 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Architecture documents` be split into smaller, more focused modules?**
   _Cohesion score 0.05380852550663871 - nodes in this community are weakly interconnected._
-- **Why does `معرفی پروژه` connect `Wiki documentation indexes` to `Admin panel structure`, `Database vision`, `System glossary`, `Tech stack decisions`, `Product scope`, `Project vision wiki`, `Wiki architecture`, `Wiki decision log`, `Wiki project rules`?**
-  _High betweenness centrality (0.038) - this node is a cross-community bridge._
+- **Why does `Product System (SYS-PRODUCT)` connect `Catalog status docs` to `Architecture documents`, `API and UI catalogs`, `Product system doc`, `Payment pending integration`, `Database vision concepts`?**
+  _High betweenness centrality (0.039) - this node is a cross-community bridge._
 - **Should `Phase 1 plan` be split into smaller, more focused modules?**
   _Cohesion score 0.044444444444444446 - nodes in this community are weakly interconnected._
-- **Why does `Product` connect `Product` to `Customer data models`, `Auth and policies`, `Customer flow tests`, `Illuminate\Http\RedirectResponse`, `OrderStatus`, `Homepage catalog query`, `Category management`, `Catalog inventory models`, `Session cart`, `Database seeders`, `Ticket`, `Product status and detail`, `UserRole`, `ApprovalFreezeAuditNotificationTest.php`, `ApprovalStatus`, `SaveProduct.php`, `Product image tests`, `Catalog page tests`, `WalletTransaction`, `Checkout flow tests`, `Illuminate\Validation\Rule`, `GetProductDetail.php`?**
+- **Why does `User` connect `Auth and policies` to `SaveProduct.php`, `TestCase`, `Illuminate\Http\RedirectResponse`, `OrderStatus`, `Catalog inventory models`, `AppServiceProvider.php`, `Cart`, `Ticket`, `Order`, `Checkout controllers`, `PasswordController.php`, `ApprovalFreezeAuditNotificationTest.php`, `Illuminate\Contracts\View\View`, `ApprovalStatus`, `Illuminate\Contracts\Pagination\LengthAwarePaginator`, `Admin/WalletController.php`, `LoginCustomer.php`, `ShipmentStatus`, `WalletTransaction`, `AuditLog`, `AppNotification`, `Product`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **Should `Dynamic Freeze System` be split into smaller, more focused modules?**
   _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
