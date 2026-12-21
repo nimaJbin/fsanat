@@ -1,22 +1,22 @@
 # Roadmap
 
 Document ID: EXEC-ROADMAP
-Status: Draft
-Version: 0.1
+Status: Accepted
+Version: 0.2
 Source of Truth: execution-docs
-Related Wiki Sources: project-wiki/roadmap/ROADMAP.md, project-wiki/roadmap/README.md
+Related Wiki Sources: project-wiki/roadmap/ROADMAP.md
 Dependencies: ../core/PRODUCT_SCOPE.md
 Next Documents: MILESTONES.md, BACKLOG.md
 
-Purpose: keep release direction concise and traceable.
+Purpose: keep release direction concise and traceable. Long-term vision stays in project-wiki/roadmap/ROADMAP.md (6 phases: foundation, operations, advanced commerce, digital/subscription, AI, mobile).
 
-Initial phases:
-
-| Phase | Goal | Status |
+| Track | Goal | Status |
 |---|---|---|
-| Documentation split | Preserve wiki and create execution layer | Draft complete |
-| Core commerce planning | Confirm product, order, inventory, payment docs | Draft |
-| Implementation planning | Convert accepted docs into tasks | Pending |
-| Release hardening | QA, acceptance and operational checks | Pending |
+| Frontend foundation | Phase 1 execution plan | Complete |
+| Storefront catalog | Phase 2 execution plan | Complete |
+| Customer checkout/orders | Phase 3 execution plan | Complete with manual payment |
+| Launch-ready MVP | MVP completion plan | In progress |
+| Operational maturity | Wiki roadmap phase 2 | Future |
+| Advanced/digital/AI/mobile | Wiki roadmap phases 3-6 | Future |
 
-Open migration work: review old roadmap and promote only active, approved phases.
+Rule: no phase advances until its acceptance criteria and verification evidence are recorded in the owning status document.

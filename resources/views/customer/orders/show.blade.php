@@ -12,6 +12,13 @@
         'canceled', 'expired' => 'error',
         default => 'warning',
     };
+    $shipmentLabel = fn ($status) => match ($status) {
+        'pending' => 'در انتظار ارسال',
+        'shipped' => 'ارسالشده',
+        'delivered' => 'تحویلشده',
+        'canceled', 'failed' => 'ناموفق',
+        default => $status,
+    };
 @endphp
 <main id="main-content">
     <div class="container-xl storefront-page">
@@ -43,8 +50,26 @@
                 <x-ui.card title="وضعیت سفارش">
                     <p><x-ui.badge :variant="$statusVariant($order->status->value)">{{ $order->status->label() }}</x-ui.badge></p>
                     <p>پرداخت: {{ $order->payment_status->value === 'paid' ? 'پرداخت‌شده' : 'در انتظار تأیید پرداخت' }}</p>
-                    @if($order->approval_status->value === 'pending')
-                        <p>تأیید کالا: در انتظار بررسی کارشناس فروش</p>
+                    @if(in_array($order->approval_status->value, ['pending', 'rejected'], true))
+                        <x-ui.alert :variant="$order->approval_status->value === 'rejected' ? 'error' : 'warning'" :title="$order->approval_status->value === 'rejected' ? 'تأیید کالا رد شد' : 'در انتظار تأیید کالا'">
+                            @if($order->approval_status->value === 'rejected')
+                                کارشناس فروش تأیید کالاهای این سفارش را رد کرده است. در صورت نیاز با پشتیبانی تماس بگیرید.
+                            @else
+                                کالاهای سفارش توسط کارشناس فروش بررسی میشوند و پس از تأیید، روند ارسال آغاز میشود.
+                            @endif
+                        </x-ui.alert>
+                    @endif
+                    @if($order->relationLoaded('shipments') && $order->shipments->isNotEmpty())
+                        <div class="mt-3 border-top pt-3">
+                            <h2 class="h5">وضعیت ارسال</h2>
+                            @foreach($order->shipments as $shipment)
+                                <p class="small mb-2">
+                                    حامل: {{ $shipment->carrier ?: '—' }} —
+                                    شماره رهگیری: <span dir="ltr">{{ $shipment->tracking_number ?: '—' }}</span> —
+                                    وضعیت: {{ $shipmentLabel($shipment->status->value) }}
+                                </p>
+                            @endforeach
+                        </div>
                     @endif
                     <p>گیرنده: {{ $order->customer_name }} — {{ $order->customer_phone }}</p>
                     <p>نشانی: {{ $order->shipping_province }}، {{ $order->shipping_city }}، {{ $order->shipping_address }} — {{ $order->shipping_postal_code }}</p>

@@ -22,6 +22,7 @@ class CheckoutFlowTest extends TestCase
     public function test_guest_cart_becomes_a_pending_order_with_manual_payment_and_stock_deduction(): void
     {
         $customer = User::factory()->create(['role' => UserRole::Customer]);
+        $customer->customerProfile()->create(['phone' => '09123456789']);
         $product = $this->product(5);
 
         $this->post(route('cart.add', $product), ['quantity' => 2])->assertRedirect();
@@ -54,6 +55,7 @@ class CheckoutFlowTest extends TestCase
     public function test_checkout_rejects_empty_cart_and_stale_stock(): void
     {
         $customer = User::factory()->create(['role' => UserRole::Customer]);
+        $customer->customerProfile()->create(['phone' => '09123456789']);
         $product = $this->product(2);
 
         $this->actingAs($customer)->post(route('checkout.store'), $this->address())
@@ -71,6 +73,7 @@ class CheckoutFlowTest extends TestCase
     public function test_checkout_requires_valid_shipping_information(): void
     {
         $customer = User::factory()->create(['role' => UserRole::Customer]);
+        $customer->customerProfile()->create(['phone' => '09123456789']);
         $product = $this->product(3);
         $this->post(route('cart.add', $product))->assertRedirect();
 

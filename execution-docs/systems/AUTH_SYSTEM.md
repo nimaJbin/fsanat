@@ -1,8 +1,8 @@
 # Auth System
 
 Document ID: SYS-AUTH
-Status: Draft
-Version: 0.1
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems/AUTH_AND_PERMISSION_SYSTEM.md
 Dependencies: ../business/ROLE_MATRIX.md, ../business/PERMISSION_MATRIX.md

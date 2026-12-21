@@ -17,6 +17,7 @@ Format:
 | 2026-06-18 | Split docs into project-wiki and execution-docs | Draft | Establishes two-layer documentation model | User request |
 | 2026-06-18 | Use Laravel 12 with a custom Blade-based admin panel | Accepted | Fixes Laravel 12, PHP 8.3+, MySQL 8, Redis 7, Vite, Blade, Docker, Tabler and rejects Filament/admin packages/SPA for v1 | User request |
 | 2026-08-18 | Preserve standard Laravel roots and organize application code by responsibility under `app/` | Accepted | Rejects a redundant `src/` wrapper; establishes Actions, Queries, Policies and constrained Services | User approval |
+| 2026-12-21 | Use an interim manual payment driver until gateway details are supplied | Accepted | Orders stay pending-payment; no credentials in Git; driver contract remains open for a real provider | Owner statement + ADR-0001 |
 
 Decision: The project will use Laravel 12 as the core backend framework. Filament and paid admin panel packages are explicitly rejected. The admin panel will be built manually using Laravel Blade, Bootstrap 5 and the open-source Tabler admin template.
 

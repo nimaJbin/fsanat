@@ -1,8 +1,8 @@
 # Notification System
 
 Document ID: SYS-NOTIFICATION
-Status: Draft
-Version: 0.1
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems, project-wiki/architecture/ARCHITECTURE.md
 Dependencies: ORDER_SYSTEM.md, PAYMENT_SYSTEM.md, SHIPPING_SYSTEM.md

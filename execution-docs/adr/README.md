@@ -10,7 +10,13 @@ Next Documents: ../core/DECISION_LOG.md
 
 Purpose: index Architecture Decision Records.
 
-No ADR files have been created yet. Add an ADR only when a decision needs context, options, consequences and approval history.
+Current ADRs:
+
+| ADR | Decision | Status |
+|---|---|---|
+| ADR-0001 | Interim manual payment gateway | Accepted |
+
+Add an ADR only when a decision needs context, options, consequences and approval history.
 
 ADR naming rule: use `ADR-0001-short-title.md`.
 

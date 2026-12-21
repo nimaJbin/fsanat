@@ -1,23 +1,22 @@
 # Backlog
 
 Document ID: EXEC-BACKLOG
-Status: Draft
-Version: 0.1
+Status: Accepted
+Version: 0.2
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/roadmap, project-wiki/systems
 Dependencies: ROADMAP.md, MILESTONES.md
-Next Documents: TASK_BREAKDOWN.md
+Next Documents: TASK_BREAKDOWN.md, MVP_COMPLETION_PLAN.md
 
 Purpose: capture candidate work before detailed task breakdown.
 
-Initial backlog:
-
 | Item | Source | Status |
 |---|---|---|
-| Review wiki encoding and content quality | Migration report | Pending |
-| Migrate core facts | project-wiki/core | Pending |
-| Migrate system facts | project-wiki/systems | Pending |
-| Complete traceability matrix | execution-docs | Pending |
-| Create implementation tasks | approved execution docs | Pending |
+| Review wiki encoding and content quality | Migration report | Complete |
+| Migrate core facts | project-wiki/core | Complete for MVP |
+| Migrate system facts | project-wiki/systems | Complete for MVP; future systems stay Draft |
+| Complete traceability matrix | execution-docs | Complete |
+| Create implementation tasks | accepted execution docs | Complete via Phase plans + MVP plan |
+| Finish launch-ready MVP checklist | MVP completion plan | In progress |
 
-Rule: backlog items are not development tasks until traceability and acceptance criteria exist.
+Rule: backlog items become tasks only after traceability and acceptance criteria exist.

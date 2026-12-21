@@ -1,8 +1,8 @@
 # Shipping System
 
 Document ID: SYS-SHIPPING
-Status: Draft
-Version: 0.1
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems/ORDER_WORKFLOW.md
 Dependencies: ORDER_SYSTEM.md, INVENTORY_SYSTEM.md

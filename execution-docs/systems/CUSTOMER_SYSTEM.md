@@ -1,8 +1,8 @@
 # Customer System
 
 Document ID: SYS-CUSTOMER
-Status: MVP Partial
-Version: 0.2
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems, project-wiki/core/PRODUCT_SCOPE.md
 Dependencies: AUTH_SYSTEM.md, ORDER_SYSTEM.md
