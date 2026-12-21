@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Queries\Admin\GetAdminNavigation;
+use App\Services\Cart\Cart;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -28,6 +29,10 @@ class AppServiceProvider extends ServiceProvider
             $user = request()->user();
 
             $view->with('adminNavigation', $user ? app(GetAdminNavigation::class)($user) : []);
+        });
+
+        View::composer('public.partials.header', function ($view): void {
+            $view->with('cartCount', app(Cart::class)->count());
         });
     }
 }

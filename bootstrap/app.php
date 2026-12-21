@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureActiveStaff;
+use App\Http\Middleware\EnsureCustomer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -13,11 +14,16 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
-        $middleware->redirectGuestsTo('/admin/login');
+        $middleware->redirectGuestsTo(
+            fn (Request $request): string => $request->is('admin*') ? '/admin/login' : '/login',
+        );
         $middleware->redirectUsersTo(
             fn (Request $request): string => $request->user()?->isStaff() ? '/admin/dashboard' : '/',
         );
-        $middleware->alias(['staff' => EnsureActiveStaff::class]);
+        $middleware->alias([
+            'staff' => EnsureActiveStaff::class,
+            'customer' => EnsureCustomer::class,
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //

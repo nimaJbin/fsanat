@@ -1,8 +1,8 @@
 # Order System
 
 Document ID: SYS-ORDER
-Status: Draft
-Version: 0.1
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems/ORDER_WORKFLOW.md
 Dependencies: ../domain/STATE_MACHINE_CATALOG.md, PRODUCT_SYSTEM.md, PAYMENT_SYSTEM.md
@@ -17,7 +17,7 @@ Customer, admin, owner.
 ## 4. User Stories
 Customer places order; admin reviews and processes order.
 ## 5. Business Rules
-Status transitions require explicit state machine review.
+MVP transitions follow STATE_MACHINE_CATALOG.md; terminal orders cannot change state.
 ## 6. Data Model
 Order, order item, payment and shipment links.
 ## 7. Workflow

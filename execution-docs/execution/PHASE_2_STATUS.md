@@ -13,7 +13,7 @@ Next Documents: ../qa/ACCEPTANCE_CRITERIA.md, ../changelog/PHASE_IMPLEMENTATION_
 - Current phase: **Phase 2 complete**
 - Objectives: **7 of 7 verified**
 - Last updated: **2026-12-20**
-- Next action: plan the order/cart/checkout phase before enabling online ordering.
+- Next action: add the real payment driver when the owner supplies gateway details; see `PHASE_3_STATUS.md`.
 
 ## Objective Ledger
 

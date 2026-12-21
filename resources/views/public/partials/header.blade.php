@@ -2,6 +2,20 @@
 <header class="storefront-header"><div class="container-xl storefront-header__main">
     <div class="storefront-header__identity"><button class="storefront-icon-button storefront-menu-button" type="button" data-bs-toggle="offcanvas" data-bs-target="#storefront-menu" aria-controls="storefront-menu" aria-label="باز کردن منوی دسته‌بندی"><i class="ti ti-menu-2" aria-hidden="true"></i></button><a class="storefront-brand" href="{{ route('home') }}"><span class="storefront-brand__mark">ص ج</span><strong>فروشگاه صنعت جوان</strong></a></div>
     <form class="storefront-search" role="search" action="{{ route('products.index') }}" method="GET"><i class="ti ti-search" aria-hidden="true"></i><label class="visually-hidden" for="storefront-search">جست‌وجوی محصول، برند یا کد کالا</label><input id="storefront-search" name="search" type="search" value="{{ is_string(request('search')) ? request('search') : '' }}" maxlength="100" placeholder="جست‌وجوی محصول، برند یا کد کالا"></form>
-    <div class="storefront-header__actions"><a class="storefront-category-button" href="{{ route('products.index') }}"><i class="ti ti-category-2" aria-hidden="true"></i>دسته‌بندی محصولات</a><a class="storefront-icon-button storefront-action--desktop" href="{{ route('home') }}#support" aria-label="حساب کاربری"><i class="ti ti-user"></i></a><a class="storefront-icon-button storefront-action--desktop" href="{{ route('home') }}#featured" aria-label="علاقه‌مندی‌ها"><i class="ti ti-heart"></i></a><a class="storefront-icon-button storefront-cart" href="{{ route('home') }}#support" aria-label="سبد خرید"><i class="ti ti-shopping-cart"></i><span>۰</span></a><a class="storefront-support-button" href="{{ route('home') }}#support"><i class="ti ti-phone"></i>پشتیبانی ۰۲۱-۰۰۰۰ ۰۰۰۰</a></div>
+    <div class="storefront-header__actions">
+        <a class="storefront-category-button" href="{{ route('products.index') }}"><i class="ti ti-category-2" aria-hidden="true"></i>دسته‌بندی محصولات</a>
+        @auth
+            @if(auth()->user()->isStaff())
+                <a class="storefront-icon-button storefront-action--desktop" href="{{ route('admin.dashboard') }}" aria-label="پنل مدیریت"><i class="ti ti-user"></i></a>
+            @else
+                <a class="storefront-icon-button storefront-action--desktop" href="{{ route('customer.orders.index') }}" aria-label="سفارش‌های من"><i class="ti ti-user"></i></a>
+            @endif
+        @else
+            <a class="storefront-icon-button storefront-action--desktop" href="{{ route('customer.login') }}" aria-label="ورود مشتری"><i class="ti ti-user"></i></a>
+        @endauth
+        <a class="storefront-icon-button storefront-action--desktop" href="{{ route('home') }}#featured" aria-label="علاقه مندی ها"><i class="ti ti-heart"></i></a>
+        <a class="storefront-icon-button storefront-cart" href="{{ route('cart.index') }}" aria-label="سبد خرید"><i class="ti ti-shopping-cart"></i><span>{{ $cartCount ?? 0 }}</span></a>
+        <a class="storefront-support-button" href="{{ route('home') }}#support"><i class="ti ti-phone"></i>پشتیبانی ۰۲۱-۰۰۰۰ ۰۰۰۰</a>
+    </div>
 </div></header>
-<x-ui.drawer id="storefront-menu" title="دسته‌بندی محصولات"><nav aria-label="منوی موبایل فروشگاه"><ul class="storefront-mobile-nav"><li><a href="{{ route('products.index') }}" data-bs-dismiss="offcanvas">همهٔ محصولات</a></li><li><a href="{{ route('home') }}#categories" data-bs-dismiss="offcanvas">دسته‌بندی محصولات</a></li><li><a href="{{ route('home') }}#featured" data-bs-dismiss="offcanvas">محصولات منتخب</a></li><li><a href="{{ route('home') }}#offers" data-bs-dismiss="offcanvas">پیشنهادهای ویژه</a></li><li><a href="{{ route('home') }}#brands" data-bs-dismiss="offcanvas">برندهای کاتالوگ</a></li><li><a href="{{ route('home') }}#articles" data-bs-dismiss="offcanvas">مطالب تخصصی</a></li></ul></nav></x-ui.drawer>
+<x-ui.drawer id="storefront-menu" title="دسته بندی محصولات"><nav aria-label="منوی موبایل فروشگاه"><ul class="storefront-mobile-nav"><li><a href="{{ route('products.index') }}" data-bs-dismiss="offcanvas">همهٔ محصولات</a></li><li><a href="{{ route('cart.index') }}" data-bs-dismiss="offcanvas">سبد خرید</a></li><li><a href="{{ route('home') }}#categories" data-bs-dismiss="offcanvas">دسته بندی محصولات</a></li><li><a href="{{ route('home') }}#featured" data-bs-dismiss="offcanvas">محصولات منتخب</a></li><li><a href="{{ route('home') }}#brands" data-bs-dismiss="offcanvas">برندهای کاتالوگ</a></li><li><a href="{{ route('home') }}#articles" data-bs-dismiss="offcanvas">مطالب تخصصی</a></li></ul></nav></x-ui.drawer>

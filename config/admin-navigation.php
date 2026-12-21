@@ -16,7 +16,7 @@ return [
     [
         'label' => 'فروش و عملیات',
         'items' => [
-            ['label' => 'سفارش‌ها', 'icon' => 'ti-shopping-cart', 'route' => null, 'roles' => $allStaff],
+            ['label' => 'سفارش‌ها', 'icon' => 'ti-shopping-cart', 'route' => 'admin.orders.index', 'active' => 'admin.orders.*', 'roles' => $allStaff],
             ['label' => 'تأییدها', 'icon' => 'ti-checkup-list', 'route' => null, 'roles' => $management],
             ['label' => 'موجودی', 'icon' => 'ti-packages', 'route' => null, 'roles' => $allStaff],
             ['label' => 'توقف پویا', 'icon' => 'ti-snowflake', 'route' => null, 'roles' => $management],

@@ -1133,6 +1133,12 @@
     border-color: var(--fs-color-primary);
 }
 
+/* Customer account */
+.storefront-auth {
+    max-inline-size: 36rem;
+    margin-inline: auto;
+}
+
 /* Catalog Pages */
 .storefront-page {
     padding-block: var(--fs-space-6) var(--fs-space-12);

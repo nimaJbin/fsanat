@@ -1,8 +1,8 @@
 # Inventory System
 
 Document ID: SYS-INVENTORY
-Status: MVP Partial
-Version: 0.2
+Status: MVP Implemented
+Version: 1.0
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems/INVENTORY_SYSTEM.md
 Dependencies: PRODUCT_SYSTEM.md, ORDER_SYSTEM.md
@@ -17,7 +17,7 @@ Admin, owner.
 ## 4. User Stories
 Admin updates stock; order flow checks availability.
 ## 5. Business Rules
-Product create/update records on-hand quantity changes as append-only movements. Reservation and order deduction remain deferred to checkout.
+Product create/update, checkout sale and cancellation return append stock movements; version increments on each change. Reservation remains deferred.
 ## 6. Data Model
 One inventory row per product with on-hand, reserved, reorder point, base cost and optimistic version; movements retain actor, delta, resulting quantity and reason.
 ## 7. Workflow

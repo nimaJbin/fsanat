@@ -9,4 +9,15 @@ enum OrderStatus: string
     case Completed = 'completed';
     case Canceled = 'canceled';
     case Expired = 'expired';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Pending => 'در انتظار',
+            self::Processing => 'در حال پردازش',
+            self::Completed => 'تکمیل‌شده',
+            self::Canceled => 'لغو‌شده',
+            self::Expired => 'منقضی',
+        };
+    }
 }

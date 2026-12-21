@@ -61,6 +61,12 @@
                 @endif
 
                 <div class="storefront-product-detail__actions">
+                    @if($product['available'])
+                        <form method="POST" action="{{ route('cart.add', ['product' => $product['id']]) }}">
+                            @csrf
+                            <button class="storefront-button storefront-button--accent" type="submit">افزودن به سبد خرید</button>
+                        </form>
+                    @endif
                     <a class="storefront-button storefront-button--secondary" href="{{ route('products.index') }}">بازگشت به فهرست محصولات</a>
                 </div>
                 <p class="storefront-product-detail__notice">ثبت سفارش آنلاین در مرحلهٔ سفارش‌ها فعال می‌شود؛ برای استعلام خرید با پشتیبانی تماس بگیرید.</p>

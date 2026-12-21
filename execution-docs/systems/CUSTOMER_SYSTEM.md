@@ -1,8 +1,8 @@
 # Customer System
 
 Document ID: SYS-CUSTOMER
-Status: Draft
-Version: 0.1
+Status: MVP Partial
+Version: 0.2
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems, project-wiki/core/PRODUCT_SCOPE.md
 Dependencies: AUTH_SYSTEM.md, ORDER_SYSTEM.md
@@ -17,7 +17,7 @@ Customer, admin.
 ## 4. User Stories
 Customer manages identity and views order history.
 ## 5. Business Rules
-Customer data ownership and profile rules need review.
+Customers register with name, username, email and optional phone; role and active state control customer-area access. Profile editing remains deferred.
 ## 6. Data Model
 Customer profile linked to user and orders.
 ## 7. Workflow

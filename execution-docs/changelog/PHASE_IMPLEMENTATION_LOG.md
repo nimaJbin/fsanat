@@ -136,3 +136,13 @@ Goal: finish the remaining product image gap without starting the order/payment 
 Result: admin product form accepts JPG/PNG/WebP uploads (max 5 files, 2 MB each), supports alt text editing, image removal and choosing one default image. `SaveProduct` stores files on the public disk in a transaction, deletes removed files and guarantees one default or a safe fallback. Storefront product cards and detail pages render uploaded images and alt text. `php artisan storage:link` is documented in the root README.
 
 Verification: PHPUnit 40 tests/216 assertions; Pint 102 files; PHP syntax lint; Vite production build; `npm audit` 0 vulnerabilities.
+
+## Phase 3 — Customer Checkout and Order Operations
+
+Date: 2026-12-21
+
+Goal: complete the remaining customer purchase flow while leaving the payment provider choice open.
+
+Result: customer registration/login/logout, session cart, checkout, order snapshots, pending manual payment, stock-safe deduction/return, customer order history and staff order review were implemented. The payment gateway is an integration point only: `PaymentGateway`, `PaymentInitiation`, `config/payment.php` and `PAYMENT_GATEWAY=manual` require no credentials. The owner will supply the provider, credentials and callback details later; no provider-specific code or secret was added.
+
+Verification: PHPUnit 49 tests/302 assertions; Pint; PHP syntax lint; Vite production build; `npm audit` 0 vulnerabilities. Details: `../execution/PHASE_3_STATUS.md` and `../development/INTEGRATION_CATALOG.md`.

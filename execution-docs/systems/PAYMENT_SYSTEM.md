@@ -1,8 +1,8 @@
 # Payment System
 
 Document ID: SYS-PAYMENT
-Status: Draft
-Version: 0.1
+Status: Integration Pending
+Version: 0.2
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems/WALLET_SYSTEM.md, project-wiki/architecture/ARCHITECTURE.md
 Dependencies: ORDER_SYSTEM.md, ../domain/ENUM_CATALOG.md
@@ -17,7 +17,7 @@ Customer, admin, payment provider.
 ## 4. User Stories
 Customer pays; admin verifies payment status.
 ## 5. Business Rules
-Gateway and manual payment rules require review.
+Gateway provider and credentials are pending owner input. Interim manual driver records a pending payment and staff confirms it.
 ## 6. Data Model
 Payment entity and status enum pending confirmation.
 ## 7. Workflow

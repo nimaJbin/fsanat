@@ -1,16 +1,14 @@
 # Test Scenarios
 
 Document ID: QA-TEST-SCENARIOS
-Status: Phase 1 Baseline Verified
-Version: 1.0
+Status: Phase 3 Order Verified
+Version: 1.1
 Source of Truth: execution-docs
 Related Wiki Sources: project-wiki/systems, project-wiki/core/BUSINESS_RULES.md
 Dependencies: ../systems, ACCEPTANCE_CRITERIA.md
 Next Documents: ../execution/TASK_BREAKDOWN.md
 
 Purpose: collect scenario-level tests for business behavior.
-
-Phase 1 scenario groups:
 
 | Scenario Group | Systems | Status |
 |---|---|---|
@@ -27,8 +25,12 @@ Phase 1 scenario groups:
 | Product detail rendering, hidden/mismatched 404, cost privacy | Storefront Catalog | Automated: pass |
 | Category hierarchy, descendant products, inactive 404 | Storefront Catalog | Automated: pass |
 | Homepage catalog links and nested product counts | Storefront Catalog | Automated: pass |
-| Product image upload, alt text, removal, default fallback and storefront rendering | Product Media | Automated: pass |
+| Product image upload/default/removal/storefront rendering | Product Media | Automated: pass |
+| Customer register/login/logout, throttle, staff denial | Auth, Customer | Automated: pass |
+| Guest cart, checkout, pending payment, stock deduction | Order, Payment, Inventory | Automated: pass |
+| Empty cart, stale stock and invalid shipping input | Order, Inventory | Automated: pass |
+| Staff review, payment confirmation, completion and cancel-return | Order, Payment | Automated: pass |
 
-Deferred scenarios: checkout, live order/inventory workflows and payments begin only after their backend phases exist.
+Deferred: real gateway callbacks, shipping provider, invoices, refunds and notifications.
 
 Rule: scenarios must reference acceptance criteria and traceability rows before development tasks are closed.
