@@ -37,6 +37,13 @@ class ProductRequest extends FormRequest
             'reorder_point' => ['required', 'integer', 'min:0'],
             'status' => ['required', Rule::enum(ProductStatus::class)],
             'requires_approval' => ['nullable', 'boolean'],
+            'images' => ['nullable', 'array', 'max:5'],
+            'images.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image_alts' => ['nullable', 'array'],
+            'image_alts.*' => ['nullable', 'string', 'max:255'],
+            'remove_images' => ['nullable', 'array'],
+            'remove_images.*' => ['integer'],
+            'default_image' => ['nullable', 'string', 'max:32'],
         ];
     }
 
@@ -65,6 +72,10 @@ class ProductRequest extends FormRequest
             'reorder_point.required' => 'حد هشدار موجودی الزامی است.',
             'status.required' => 'وضعیت محصول الزامی است.',
             'status.enum' => 'وضعیت محصول معتبر نیست.',
+            'images.max' => 'حداکثر ۵ تصویر می‌توانید بارگذاری کنید.',
+            'images.*.image' => 'فایل انتخاب‌شده باید تصویر باشد.',
+            'images.*.mimes' => 'فرمت تصویر باید JPG، PNG یا WebP باشد.',
+            'images.*.max' => 'حجم هر تصویر نباید از ۲ مگابایت تجاوز کند.',
         ];
     }
 }

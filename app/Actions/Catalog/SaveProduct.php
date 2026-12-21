@@ -4,9 +4,13 @@ namespace App\Actions\Catalog;
 
 use App\Enums\ProductStatus;
 use App\Models\Product;
+use App\Models\ProductImage;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use RuntimeException;
 
 class SaveProduct
 {
@@ -16,7 +20,8 @@ class SaveProduct
             $product ??= new Product;
             $productData = Arr::except($data, [
                 'primary_category_id', 'category_ids', 'quantity_on_hand',
-                'reorder_point', 'base_cost_rial',
+                'reorder_point', 'base_cost_rial', 'images', 'image_alts',
+                'remove_images', 'default_image',
             ]);
             $productData['published_at'] = $data['status'] === ProductStatus::Active->value
                 ? ($product->published_at ?? now())
@@ -52,7 +57,93 @@ class SaveProduct
                 ]);
             }
 
-            return $product->load(['brand', 'categories', 'inventory']);
+            $this->syncImages($product, $data);
+
+            return $product->load(['brand', 'categories', 'inventory', 'images']);
         });
+    }
+
+    private function syncImages(Product $product, array $data): void
+    {
+        $removeIds = collect($data['remove_images'] ?? [])
+            ->map(fn ($id): int => (int) $id)
+            ->filter()
+            ->all();
+
+        if ($removeIds !== []) {
+            $removable = $product->images()->whereIn('id', $removeIds)->get();
+            foreach ($removable as $image) {
+                Storage::disk('public')->delete($image->path);
+                $image->delete();
+            }
+        }
+
+        foreach ($data['image_alts'] ?? [] as $id => $alt) {
+            if (! is_numeric($id)) {
+                continue;
+            }
+            $product->images()->whereKey((int) $id)->update([
+                'alt' => $this->cleanAlt($alt),
+            ]);
+        }
+
+        $uploaded = [];
+        foreach ($data['images'] ?? [] as $index => $file) {
+            if (! $file instanceof UploadedFile) {
+                continue;
+            }
+
+            $path = $file->store('products/'.$product->id, 'public');
+            if ($path === false) {
+                throw new RuntimeException('ذخیرهٔ تصویر محصول ناموفق بود.');
+            }
+
+            $uploaded[$index] = $product->images()->create([
+                'path' => $path,
+                'alt' => $this->cleanAlt($data['image_alts'][$index] ?? null),
+                'is_default' => false,
+                'sort_order' => ($product->images()->max('sort_order') ?? 0) + 1,
+            ]);
+        }
+
+        $images = $product->images()->orderBy('sort_order')->orderBy('id')->get();
+        $defaultId = $this->resolveDefaultImageId($data['default_image'] ?? null, $uploaded, $images)
+            ?? $images->first()?->id;
+
+        $product->images()->update(['is_default' => false]);
+        if ($defaultId !== null) {
+            $product->images()->whereKey($defaultId)->update(['is_default' => true]);
+        }
+    }
+
+    /** @param array<int|string, ProductImage> $uploaded */
+    private function resolveDefaultImageId(mixed $selection, array $uploaded, $images): ?int
+    {
+        if (! is_string($selection)) {
+            return null;
+        }
+
+        if (str_starts_with($selection, 'existing:')) {
+            $id = (int) substr($selection, strlen('existing:'));
+
+            return $images->contains(fn (ProductImage $image): bool => $image->id === $id) ? $id : null;
+        }
+
+        if (str_starts_with($selection, 'new:')) {
+            return $uploaded[(int) substr($selection, strlen('new:'))]?->id;
+        }
+
+        return null;
+    }
+
+    private function cleanAlt(mixed $alt): ?string
+    {
+        if (! is_string($alt)) {
+            return null;
+        }
+
+        $alt = trim(strip_tags($alt));
+
+        return $alt === '' ? null : mb_substr($alt, 0, 255);
     }
 }

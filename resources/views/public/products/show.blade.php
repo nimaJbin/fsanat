@@ -18,7 +18,7 @@
 
         <article class="storefront-product-detail">
             <div class="storefront-product-detail__gallery">
-                <img src="{{ $product['default_image_url'] }}" alt="{{ $product['name'] }}" class="storefront-product-detail__main-image">
+                <img src="{{ $product['default_image_url'] }}" alt="{{ $product['default_image_alt'] }}" class="storefront-product-detail__main-image">
                 @if(count($product['images']) > 1)
                     <div class="storefront-product-detail__thumbs" aria-label="تصاویر محصول">
                         @foreach($product['images'] as $image)

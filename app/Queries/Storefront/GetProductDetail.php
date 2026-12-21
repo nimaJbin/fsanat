@@ -82,6 +82,7 @@ class GetProductDetail
             'quantity_available' => $available,
             'images' => $images,
             'default_image_url' => $images[0]['url'] ?? asset('images/samples/images.png'),
+            'default_image_alt' => $images[0]['alt'] ?? $product->name,
             'requires_approval' => $product->requires_approval,
         ];
     }

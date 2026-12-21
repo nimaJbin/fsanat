@@ -27,6 +27,7 @@ Phase 1 scenario groups:
 | Product detail rendering, hidden/mismatched 404, cost privacy | Storefront Catalog | Automated: pass |
 | Category hierarchy, descendant products, inactive 404 | Storefront Catalog | Automated: pass |
 | Homepage catalog links and nested product counts | Storefront Catalog | Automated: pass |
+| Product image upload, alt text, removal, default fallback and storefront rendering | Product Media | Automated: pass |
 
 Deferred scenarios: checkout, live order/inventory workflows and payments begin only after their backend phases exist.
 

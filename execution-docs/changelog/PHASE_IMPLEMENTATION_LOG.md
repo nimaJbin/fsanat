@@ -126,3 +126,13 @@ Goal: complete the live storefront catalog browsing MVP on top of Phase 1 and ad
 Result: `/products`, `/products/{id}/{slug}` and `/categories/{id}/{slug}` are implemented with active-only queries, search/category/brand/sort filters, pagination, product detail gallery/fallback, breadcrumbs, category hierarchy, empty/not-found states and honest future-ordering wording. Homepage cards now link to live catalog pages and nested category counts include descendants. Legacy demo labels and fake countdown were removed from live catalog sections. Admin category actions use documented button variants and dead code was removed.
 
 Verification: PHPUnit 36 tests/193 assertions; Pint; PHP syntax lint; Vite production build with 120 modules; `npm audit` 0 vulnerabilities. Details: `../execution/PHASE_2_STATUS.md`.
+
+## Product Media MVP
+
+Date: 2026-12-21
+
+Goal: finish the remaining product image gap without starting the order/payment phase.
+
+Result: admin product form accepts JPG/PNG/WebP uploads (max 5 files, 2 MB each), supports alt text editing, image removal and choosing one default image. `SaveProduct` stores files on the public disk in a transaction, deletes removed files and guarantees one default or a safe fallback. Storefront product cards and detail pages render uploaded images and alt text. `php artisan storage:link` is documented in the root README.
+
+Verification: PHPUnit 40 tests/216 assertions; Pint 102 files; PHP syntax lint; Vite production build; `npm audit` 0 vulnerabilities.

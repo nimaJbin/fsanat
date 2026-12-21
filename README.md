@@ -11,6 +11,7 @@ docker logs fsanat_mysql -f
 -----------------------------------------------
 docker compose exec app php artisan migrate
 docker compose exec app php artisan migrate:status
+docker compose exec app php artisan storage:link
 -----------------------------------------------
 Then open:
 http://localhost:8080

@@ -41,7 +41,7 @@ class ProductController extends Controller
     {
         $this->authorize('update', $product);
 
-        return view('admin.products.form', $this->formData($product->load(['categories', 'inventory'])));
+        return view('admin.products.form', $this->formData($product->load(['categories', 'inventory', 'images'])));
     }
 
     public function update(ProductRequest $request, Product $product, SaveProduct $saveProduct): RedirectResponse
