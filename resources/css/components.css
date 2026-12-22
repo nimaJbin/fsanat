@@ -118,6 +118,103 @@
     background: var(--fs-color-surface);
 }
 
+.ui-table__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--fs-space-3);
+    padding: var(--fs-space-3) var(--fs-space-4);
+    border-block-end: 1px solid var(--fs-color-border);
+}
+
+.ui-table__filters {
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--fs-space-3);
+    margin: 0;
+}
+
+.ui-table__field {
+    flex: 0 1 auto;
+    min-inline-size: 9rem;
+}
+
+.ui-table__field--search {
+    flex: 1 1 16rem;
+}
+
+.ui-table__field--actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--fs-space-2);
+}
+
+.ui-table__columns {
+    margin-inline-start: auto;
+}
+
+.ui-table__sort {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--fs-space-1);
+    color: inherit;
+    text-decoration: none;
+}
+
+.ui-table__sort:hover,
+.ui-table__sort:focus-visible,
+.ui-table__sort.is-active {
+    color: var(--fs-color-primary);
+}
+
+.ui-table__sort .ti {
+    color: var(--fs-color-text-muted);
+    font-size: 0.875rem;
+}
+
+.ui-table__sort.is-active .ti {
+    color: var(--fs-color-primary);
+}
+
+.ui-table__cell--actions {
+    white-space: nowrap;
+}
+
+.ui-table__actions {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--fs-space-2);
+}
+
+.ui-table__empty-cell {
+    padding: 0;
+}
+
+.ui-table__column-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--fs-space-2);
+    cursor: pointer;
+}
+
+.ui-table__column-toggle .form-check-input {
+    margin: 0;
+}
+
+.ui-icon-btn {
+    display: inline-grid;
+    inline-size: var(--fs-control-height-dense);
+    block-size: var(--fs-control-height-dense);
+    min-block-size: var(--fs-control-height-dense);
+    padding: 0;
+    place-items: center;
+}
+
 @keyframes ui-spin {
     to { transform: rotate(1turn); }
 }
@@ -125,6 +222,15 @@
 @media (max-width: 575.98px) {
     .ui-filter-bar > * {
         inline-size: 100%;
+    }
+
+    .ui-table__field,
+    .ui-table__field--search {
+        flex-basis: 100%;
+    }
+
+    .ui-table__columns {
+        margin-inline-start: 0;
     }
 
     .ui-table .table-responsive {

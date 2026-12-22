@@ -12,14 +12,23 @@ use App\Models\Product;
 use App\Queries\Admin\GetProducts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 
 class ProductController extends Controller
 {
-    public function index(GetProducts $getProducts): View
+    public function index(Request $request, GetProducts $getProducts): View
     {
         $this->authorize('viewAny', Product::class);
 
-        return view('admin.products.index', ['products' => $getProducts()]);
+        $filters = $request->only(['search', 'status', 'sort', 'dir']);
+
+        return view('admin.products.index', [
+            'products' => $getProducts($filters),
+            'filters' => $filters,
+            'statusOptions' => collect(ProductStatus::cases())
+                ->mapWithKeys(fn (ProductStatus $status): array => [$status->value => $status->label()])
+                ->all(),
+        ]);
     }
 
     public function create(): View
